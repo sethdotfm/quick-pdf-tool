@@ -19,6 +19,21 @@ for (const name of ["navbar.html", "footer.html", "footer-compact.html"]) {
   replace(`src/partials/${name}`, `partials/${name}`);
 }
 
+// PROTOTYPE: patchbay skin on every tool page. Upstream pages all load styles.css, so the
+// fonts, tokens, patchbay.css and our CSS ride at its end, after Tailwind.
+const pb = path.join(overlay, "public/patchbay");
+const fonts = fs
+  .readFileSync(path.join(pb, "fonts/plex.css"), "utf8")
+  .replace(/url\("([^"/]+\.woff2)"\)/g, 'url("/patchbay/fonts/$1")');
+const skin = [
+  fonts,
+  fs.readFileSync(path.join(pb, "css/patchbay.tokens.css"), "utf8"),
+  fs.readFileSync(path.join(pb, "css/patchbay.css"), "utf8"),
+  fs.readFileSync(path.join(overlay, "chrome.css"), "utf8"),
+  fs.readFileSync(path.join(overlay, "skin.css"), "utf8"),
+].join("\n");
+fs.appendFileSync(path.join(root, "src/css/styles.css"), "\n" + skin);
+
 // PROTOTYPE: vendored patchbay is served from public/patchbay.
 fs.cpSync(path.join(overlay, "public"), path.join(root, "public"), {
   recursive: true,
@@ -29,7 +44,9 @@ const pkgFile = path.join(root, "package.json");
 const pkg = JSON.parse(fs.readFileSync(pkgFile, "utf8"));
 const audit = " && node scripts/seo-audit.mjs";
 if (!pkg.scripts.build.includes(audit)) {
-  throw new Error("quick-pdf-tool: seo-audit step not found in the build script");
+  throw new Error(
+    "quick-pdf-tool: seo-audit step not found in the build script",
+  );
 }
 pkg.scripts.build = pkg.scripts.build.replace(audit, "");
 fs.writeFileSync(pkgFile, JSON.stringify(pkg, null, 2) + "\n");

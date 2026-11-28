@@ -37,7 +37,6 @@
      31  Forced colours
    ========================================================================== */
 
-
 /* 01  RESET & BASE ======================================================== */
 
 html {
@@ -97,7 +96,6 @@ pre code {
   border: 0;
   padding: 0;
 }
-
 
 /* 02  SCROLLBARS ========================================================== */
 
@@ -191,7 +189,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-width: var(--pb-scroll-inset-lg);
 }
 
-
 /* 03  LAYOUT ============================================================== */
 
 /* The page shell: a column that owns the full viewport so panes inside can
@@ -230,7 +227,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* A handle already draws the rule; don't stack the pane's bar beside it. */
-.pb-pane--divided:has(+ .pb-split-handle) { border-right: 0; }
+.pb-pane--divided:has(+ .pb-split-handle) {
+  border-right: 0;
+}
 
 .pb-split--vertical > .pb-pane--divided {
   border-right: 0;
@@ -313,7 +312,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: var(--pb-space-7) var(--pb-space-5);
 }
 
-.pb-body--flush { padding: 0; }
+.pb-body--flush {
+  padding: 0;
+}
 
 /* Dividers. */
 .pb-divider {
@@ -343,9 +344,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   margin: var(--pb-space-1) 0 0;
 }
 
-.pb-note--error { color: var(--pb-status-error); }
-.pb-note--warn  { color: var(--pb-status-warn); }
-
+.pb-note--error {
+  color: var(--pb-status-error);
+}
+.pb-note--warn {
+  color: var(--pb-status-warn);
+}
 
 /* 04  TOOLBAR ============================================================= */
 
@@ -370,7 +374,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   gap: var(--pb-space-1);
 }
 
-.pb-toolbar__spacer { margin-left: auto; }
+.pb-toolbar__spacer {
+  margin-left: auto;
+}
 
 /* Vertical hairline between toolbar groups. */
 .pb-toolbar__sep {
@@ -387,7 +393,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: 0 var(--pb-space-3);
   white-space: nowrap;
 }
-
 
 /* 05  BUTTONS ============================================================= */
 
@@ -482,8 +487,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   box-shadow: none;
 }
 
-.pb-btn--ghost:hover { background-color: var(--pb-overlay-hover); }
-.pb-btn--ghost:active { background-color: var(--pb-edge-light); }
+.pb-btn--ghost:hover {
+  background-color: var(--pb-overlay-hover);
+}
+.pb-btn--ghost:active {
+  background-color: var(--pb-edge-light);
+}
 
 /* --- Icon-only, square ------------------------------------------------- */
 .pb-btn--icon {
@@ -503,7 +512,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--pb-text-on-accent);
 }
 
-.pb-btn--commit:hover { background-color: var(--pb-commit-hover); }
+.pb-btn--commit:hover {
+  background-color: var(--pb-commit-hover);
+}
 
 /* --- Ok: a positive terminal action ------------------------------------
    Done, Unlock, or Save once nothing is left unresolved. Commit means "there
@@ -514,7 +525,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--pb-text-on-accent);
 }
 
-.pb-btn--ok:hover { background-color: var(--pb-status-ok-hover); }
+.pb-btn--ok:hover {
+  background-color: var(--pb-status-ok-hover);
+}
 
 /* --- Danger: irreversible ---------------------------------------------- */
 .pb-btn--danger {
@@ -522,7 +535,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--pb-text-on-accent);
 }
 
-.pb-btn--danger:hover { background-color: var(--pb-danger-hover); }
+.pb-btn--danger:hover {
+  background-color: var(--pb-danger-hover);
+}
 
 /* --- Loading: waiting on the device ------------------------------------
    Keeps the button's width, hides its label and shows a spinner. Pair with
@@ -538,9 +553,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 .pb-btn[aria-pressed="true"].pb-btn--loading,
 .pb-btn--commit.pb-btn--loading,
 .pb-btn--ok.pb-btn--loading,
-.pb-btn--danger.pb-btn--loading { --pb-loading-ink: var(--pb-text-on-accent); }
+.pb-btn--danger.pb-btn--loading {
+  --pb-loading-ink: var(--pb-text-on-accent);
+}
 
-.pb-btn--loading > * { visibility: hidden; }
+.pb-btn--loading > * {
+  visibility: hidden;
+}
 
 .pb-btn--loading::after {
   animation: pb-spin var(--pb-motion-spin) linear infinite;
@@ -607,7 +626,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-top-right-radius: var(--pb-radius-control);
 }
 
-
 /* 06  CHIPS =============================================================== */
 
 /* A compact, removable or selectable token. Rounder than a button on
@@ -658,7 +676,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: 0 0 0 var(--pb-space-1);
 }
 
-.pb-chip__remove:hover { opacity: 1; }
+.pb-chip__remove:hover {
+  opacity: 1;
+}
 
 /* A text field that holds chips. contenteditable in practice. */
 .pb-chip-input {
@@ -672,7 +692,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   overflow-x: auto;
 }
 
-.pb-chip-input:focus-within { border-color: var(--pb-accent); }
+.pb-chip-input:focus-within {
+  border-color: var(--pb-accent);
+}
 
 .pb-chip-input:empty:not(:focus)::before {
   color: var(--pb-text-muted);
@@ -690,7 +712,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   user-select: none;
   vertical-align: middle;
 }
-
 
 /* 07  FORM CONTROLS ======================================================= */
 
@@ -778,7 +799,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   white-space: pre-wrap;
 }
 
-.pb-textarea--fixed { resize: none; }
+.pb-textarea--fixed {
+  resize: none;
+}
 
 /* --- Select ------------------------------------------------------------
    Native <select> with the arrow drawn by the wrapper, because the native
@@ -837,7 +860,10 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* The native spin buttons stay live but invisible, laid over the drawn
    glyphs, so clicks, hold-to-repeat and the wheel all keep working. */
-.pb-number-wrap input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.pb-number-wrap input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 .pb-number-wrap input::-webkit-inner-spin-button {
   bottom: 0;
   cursor: pointer;
@@ -852,9 +878,13 @@ textarea::-webkit-scrollbar-thumb:hover {
 
 /* Firefox cannot restyle its spinner: show the native one, not the glyphs. */
 @supports (-moz-appearance: none) {
-  .pb-number-wrap input[type="number"] { -moz-appearance: number-input; }
+  .pb-number-wrap input[type="number"] {
+    -moz-appearance: number-input;
+  }
   .pb-number-wrap::before,
-  .pb-number-wrap::after { display: none; }
+  .pb-number-wrap::after {
+    display: none;
+  }
 }
 
 .pb-number-wrap::before,
@@ -891,7 +921,10 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 100%;
 }
 
-.pb-input-group > .pb-input { flex: 1 1 auto; width: auto; }
+.pb-input-group > .pb-input {
+  flex: 1 1 auto;
+  width: auto;
+}
 
 .pb-input-group__addon {
   align-items: center;
@@ -952,7 +985,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 0.6875rem;
 }
 
-
 /* 08  CHECKBOX, RADIO, SWITCH ============================================ */
 
 .pb-check {
@@ -979,10 +1011,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 1.125rem;
 }
 
-.pb-check__input[type="checkbox"] { border-radius: var(--pb-radius-control); }
-.pb-check__input[type="radio"]    { border-radius: 50%; }
+.pb-check__input[type="checkbox"] {
+  border-radius: var(--pb-radius-control);
+}
+.pb-check__input[type="radio"] {
+  border-radius: 50%;
+}
 
-.pb-check__input:hover:not(:disabled) { border-color: var(--pb-edge-light); }
+.pb-check__input:hover:not(:disabled) {
+  border-color: var(--pb-edge-light);
+}
 
 .pb-check__input:checked {
   background-color: var(--pb-accent);
@@ -1010,7 +1048,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   opacity: 0.6;
 }
 
-.pb-check__input:disabled:checked { background-color: var(--pb-accent-muted); }
+.pb-check__input:disabled:checked {
+  background-color: var(--pb-accent-muted);
+}
 
 .pb-check__label {
   color: var(--pb-text);
@@ -1050,8 +1090,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   left: var(--pb-space-1);
   position: absolute;
   top: var(--pb-space-1);
-  transition: transform var(--pb-motion-normal) var(--pb-ease),
-              background-color var(--pb-motion-normal) var(--pb-ease);
+  transition:
+    transform var(--pb-motion-normal) var(--pb-ease),
+    background-color var(--pb-motion-normal) var(--pb-ease);
   width: 0.75rem;
 }
 
@@ -1065,8 +1106,10 @@ textarea::-webkit-scrollbar-thumb:hover {
   transform: translateX(0.875rem);
 }
 
-.pb-switch__input:disabled { cursor: not-allowed; opacity: 0.6; }
-
+.pb-switch__input:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
 
 /* 09  FORM ROWS =========================================================== */
 
@@ -1108,14 +1151,23 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* Vertical breathing room between logical groups of rows. */
-.pb-form__gap { grid-column: 1 / -1; height: var(--pb-space-7); }
+.pb-form__gap {
+  grid-column: 1 / -1;
+  height: var(--pb-space-7);
+}
 
 /* Wider label column variants. */
-.pb-form--label-sm  { --pb-label-w: 5rem; }
-.pb-form--label-lg  { --pb-label-w: 11.25rem; }
+.pb-form--label-sm {
+  --pb-label-w: 5rem;
+}
+.pb-form--label-lg {
+  --pb-label-w: 11.25rem;
+}
 
 /* Indent for dependent rows ("only applies when the box above is ticked"). */
-.pb-form__label--indent { padding-left: var(--pb-space-9); }
+.pb-form__label--indent {
+  padding-left: var(--pb-space-9);
+}
 
 .pb-fieldset {
   border: var(--pb-border-w) solid var(--pb-edge-soft);
@@ -1132,7 +1184,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: auto;
 }
 
-
 /* 10  TABS ================================================================ */
 
 /* Tabs are a segmented track: the selected tab is a solid block with a
@@ -1148,7 +1199,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   scrollbar-width: none;
 }
 
-.pb-tabs::-webkit-scrollbar { height: 0; }
+.pb-tabs::-webkit-scrollbar {
+  height: 0;
+}
 
 .pb-tab {
   background: transparent;
@@ -1161,12 +1214,16 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-size: var(--pb-text-sm);
   font-weight: var(--pb-weight-medium);
   padding: var(--pb-space-3) var(--pb-space-7);
-  transition: background-color var(--pb-motion-fast) var(--pb-ease),
-              color var(--pb-motion-fast) var(--pb-ease);
+  transition:
+    background-color var(--pb-motion-fast) var(--pb-ease),
+    color var(--pb-motion-fast) var(--pb-ease);
   white-space: nowrap;
 }
 
-.pb-tab:hover { background: var(--pb-overlay-hover); color: var(--pb-text); }
+.pb-tab:hover {
+  background: var(--pb-overlay-hover);
+  color: var(--pb-text);
+}
 
 .pb-tab[aria-selected="true"],
 .pb-tab.active {
@@ -1213,9 +1270,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   border-right-color: var(--pb-accent);
 }
 
-.pb-tabpanel { display: none; }
-.pb-tabpanel.active { display: block; }
-
+.pb-tabpanel {
+  display: none;
+}
+.pb-tabpanel.active {
+  display: block;
+}
 
 /* 11  DROPDOWN MENUS ====================================================== */
 
@@ -1313,7 +1373,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* Submenus open on hover or keyboard focus, flipping left when near the
    right edge. :focus-visible, not :focus-within, so a clicked parent does
    not hold its submenu open after the pointer leaves. */
-.pb-menu li { position: relative; }
+.pb-menu li {
+  position: relative;
+}
 
 .pb-menu__sub {
   display: none;
@@ -1322,10 +1384,14 @@ textarea::-webkit-scrollbar-thumb:hover {
   top: calc(var(--pb-accent-bar-w) * -1);
 }
 
-.pb-menu__sub--left { left: auto; right: 100%; }
+.pb-menu__sub--left {
+  left: auto;
+  right: 100%;
+}
 .pb-menu li:hover > .pb-menu__sub,
-.pb-menu li:has(:focus-visible) > .pb-menu__sub { display: block; }
-
+.pb-menu li:has(:focus-visible) > .pb-menu__sub {
+  display: block;
+}
 
 /* 12  MODALS ============================================================== */
 
@@ -1375,7 +1441,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: var(--pb-space-7) var(--pb-space-5);
 }
 
-.pb-modal__body--flush { padding: 0; }
+.pb-modal__body--flush {
+  padding: 0;
+}
 
 .pb-modal__footer {
   background-color: var(--pb-surface-overlay);
@@ -1390,23 +1458,50 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* Cancel left, confirm right, always. A dialog that moves its buttons
    around trains operators to read every dialog, which is how mistakes
    happen at 2am. */
-.pb-modal__footer--end { justify-content: flex-end; }
+.pb-modal__footer--end {
+  justify-content: flex-end;
+}
 
 /* Severity headers: a coloured top edge and title, nothing louder. */
-.pb-modal__header--info  { border-top-color: var(--pb-status-info);  color: var(--pb-status-info); }
-.pb-modal__header--warn  { border-top-color: var(--pb-status-warn);  color: var(--pb-status-warn); }
-.pb-modal__header--error { border-top-color: var(--pb-status-error); color: var(--pb-status-error); }
-.pb-modal__header--ok    { border-top-color: var(--pb-status-ok);    color: var(--pb-status-ok); }
+.pb-modal__header--info {
+  border-top-color: var(--pb-status-info);
+  color: var(--pb-status-info);
+}
+.pb-modal__header--warn {
+  border-top-color: var(--pb-status-warn);
+  color: var(--pb-status-warn);
+}
+.pb-modal__header--error {
+  border-top-color: var(--pb-status-error);
+  color: var(--pb-status-error);
+}
+.pb-modal__header--ok {
+  border-top-color: var(--pb-status-ok);
+  color: var(--pb-status-ok);
+}
 
 /* Size presets. */
-.pb-modal--xs { width: 20rem; }
-.pb-modal--sm { width: 28.75rem; }
-.pb-modal--md { width: 37.5rem; }
-.pb-modal--lg { width: 53.75rem; }
-.pb-modal--fit { width: max-content; }
+.pb-modal--xs {
+  width: 20rem;
+}
+.pb-modal--sm {
+  width: 28.75rem;
+}
+.pb-modal--md {
+  width: 37.5rem;
+}
+.pb-modal--lg {
+  width: 53.75rem;
+}
+.pb-modal--fit {
+  width: max-content;
+}
 
 /* A resizable dialog, for anything containing a grid. */
-.pb-modal--resize { resize: both; overflow: auto; }
+.pb-modal--resize {
+  resize: both;
+  overflow: auto;
+}
 
 /* Static demo frame: lets the guide show a dialog in flow. */
 .pb-modal-demo {
@@ -1415,7 +1510,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   justify-content: center;
   padding: var(--pb-space-8) var(--pb-space-5);
 }
-
 
 /* 13  DRAWERS ============================================================= */
 
@@ -1436,9 +1530,18 @@ textarea::-webkit-scrollbar-thumb:hover {
   z-index: var(--pb-z-drawer);
 }
 
-.pb-drawer--open { width: 16.5625rem; }
-.pb-drawer--right { border-left: var(--pb-border-w) solid var(--pb-edge-hard); border-right: 0; left: auto; right: 0; }
-.pb-drawer--wide.pb-drawer--open { width: 26.25rem; }
+.pb-drawer--open {
+  width: 16.5625rem;
+}
+.pb-drawer--right {
+  border-left: var(--pb-border-w) solid var(--pb-edge-hard);
+  border-right: 0;
+  left: auto;
+  right: 0;
+}
+.pb-drawer--wide.pb-drawer--open {
+  width: 26.25rem;
+}
 
 .pb-drawer__body {
   flex: 1 1 auto;
@@ -1446,7 +1549,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   overflow-y: auto;
   padding: var(--pb-space-5);
 }
-
 
 /* 14  PROGRESS & SPINNERS ================================================= */
 
@@ -1486,7 +1588,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   background-size: 1.75rem 1.75rem;
 }
 
-.pb-progress__bar--animated { animation: pb-stripe 0.9s linear infinite; }
+.pb-progress__bar--animated {
+  animation: pb-stripe 0.9s linear infinite;
+}
 
 /* Indeterminate: we know it is working, not how far along it is. */
 .pb-progress--indeterminate .pb-progress__bar {
@@ -1494,18 +1598,32 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 35%;
 }
 
-.pb-progress__bar--ok    { background-color: var(--pb-status-ok); }
-.pb-progress__bar--warn  { background-color: var(--pb-status-warn-fill); }
-.pb-progress__bar--error { background-color: var(--pb-status-error); }
+.pb-progress__bar--ok {
+  background-color: var(--pb-status-ok);
+}
+.pb-progress__bar--warn {
+  background-color: var(--pb-status-warn-fill);
+}
+.pb-progress__bar--error {
+  background-color: var(--pb-status-error);
+}
 
 @keyframes pb-stripe {
-  from { background-position: 0 0; }
-  to   { background-position: 1.75rem 0; }
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 1.75rem 0;
+  }
 }
 
 @keyframes pb-indeterminate {
-  0%   { margin-left: -35%; }
-  100% { margin-left: 100%; }
+  0% {
+    margin-left: -35%;
+  }
+  100% {
+    margin-left: 100%;
+  }
 }
 
 .pb-spinner {
@@ -1520,11 +1638,20 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: var(--pb-icon-size);
 }
 
-.pb-spinner--sm { height: 0.875rem; width: 0.875rem; }
-.pb-spinner--lg { border-width: 3px; height: 3rem; width: 3rem; }
+.pb-spinner--sm {
+  height: 0.875rem;
+  width: 0.875rem;
+}
+.pb-spinner--lg {
+  border-width: 3px;
+  height: 3rem;
+  width: 3rem;
+}
 
 @keyframes pb-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* A centred "working" block for an empty pane. */
@@ -1537,7 +1664,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   justify-content: center;
   padding: var(--pb-space-10);
 }
-
 
 /* 15  TABLES & DATA GRID ================================================== */
 
@@ -1574,11 +1700,17 @@ textarea::-webkit-scrollbar-thumb:hover {
   vertical-align: middle;
 }
 
-.pb-table tbody tr { background: var(--pb-surface-raised); }
+.pb-table tbody tr {
+  background: var(--pb-surface-raised);
+}
 
-.pb-table tbody tr:nth-child(even) { background: var(--pb-surface-raised); }
+.pb-table tbody tr:nth-child(even) {
+  background: var(--pb-surface-raised);
+}
 
-.pb-table tbody tr:hover { background: var(--pb-surface-overlay); }
+.pb-table tbody tr:hover {
+  background: var(--pb-surface-overlay);
+}
 
 .pb-table tbody tr[aria-selected="true"],
 .pb-table tbody tr.pb-selected {
@@ -1593,8 +1725,13 @@ textarea::-webkit-scrollbar-thumb:hover {
   text-align: right;
 }
 
-.pb-table--compact thead th { padding: var(--pb-space-3); }
-.pb-table--compact tbody td { height: 1.375rem; padding: 0 var(--pb-space-3); }
+.pb-table--compact thead th {
+  padding: var(--pb-space-3);
+}
+.pb-table--compact tbody td {
+  height: 1.375rem;
+  padding: 0 var(--pb-space-3);
+}
 
 .pb-table caption {
   caption-side: top;
@@ -1620,9 +1757,15 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 /* Sortable header affordance. */
-.pb-table th[aria-sort] { cursor: pointer; padding-right: var(--pb-space-7); position: relative; }
+.pb-table th[aria-sort] {
+  cursor: pointer;
+  padding-right: var(--pb-space-7);
+  position: relative;
+}
 
-.pb-table th[aria-sort]:hover { background: var(--pb-surface-hover); }
+.pb-table th[aria-sort]:hover {
+  background: var(--pb-surface-hover);
+}
 
 .pb-table th[aria-sort="ascending"]::after,
 .pb-table th[aria-sort="descending"]::after {
@@ -1662,7 +1805,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   transform: translateY(-40%);
 }
 
-
 /* 16  STATUS ============================================================== */
 
 /* A 10px dot. Always next to a word — the dot speeds up a return visit, the
@@ -1675,17 +1817,31 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 0.625rem;
 }
 
-.pb-dot--ok    { background: var(--pb-status-ok); }
-.pb-dot--warn  { background: var(--pb-status-warn-fill); }
-.pb-dot--error { background: var(--pb-status-error); }
-.pb-dot--info  { background: var(--pb-status-info); }
-.pb-dot--idle  { background: var(--pb-status-idle); }
+.pb-dot--ok {
+  background: var(--pb-status-ok);
+}
+.pb-dot--warn {
+  background: var(--pb-status-warn-fill);
+}
+.pb-dot--error {
+  background: var(--pb-status-error);
+}
+.pb-dot--info {
+  background: var(--pb-status-info);
+}
+.pb-dot--idle {
+  background: var(--pb-status-idle);
+}
 
 /* A pulsing dot, for an active alarm that has not been acknowledged. */
-.pb-dot--pulse { animation: pb-pulse 1.6s var(--pb-ease) infinite; }
+.pb-dot--pulse {
+  animation: pb-pulse 1.6s var(--pb-ease) infinite;
+}
 
 @keyframes pb-pulse {
-  50% { opacity: 0.35; }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .pb-status {
@@ -1701,7 +1857,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   --pb-badge-c: var(--pb-status-idle);
   align-items: center;
   background: color-mix(in srgb, var(--pb-badge-c) 12%, transparent);
-  border: var(--pb-border-w) solid color-mix(in srgb, var(--pb-badge-c) 45%, transparent);
+  border: var(--pb-border-w) solid
+    color-mix(in srgb, var(--pb-badge-c) 45%, transparent);
   border-radius: var(--pb-radius-chip);
   color: var(--pb-badge-c);
   display: inline-flex;
@@ -1741,7 +1898,11 @@ textarea::-webkit-scrollbar-thumb:hover {
 /* An inline alert / banner. */
 .pb-alert {
   align-items: flex-start;
-  background: color-mix(in srgb, var(--pb-status-info) 14%, var(--pb-surface-raised));
+  background: color-mix(
+    in srgb,
+    var(--pb-status-info) 14%,
+    var(--pb-surface-raised)
+  );
   border-left: var(--pb-accent-bar-w) solid var(--pb-status-info);
   color: var(--pb-text);
   display: flex;
@@ -1750,17 +1911,29 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 .pb-alert--ok {
-  background: color-mix(in srgb, var(--pb-status-ok) 14%, var(--pb-surface-raised));
+  background: color-mix(
+    in srgb,
+    var(--pb-status-ok) 14%,
+    var(--pb-surface-raised)
+  );
   border-left-color: var(--pb-status-ok);
 }
 
 .pb-alert--warn {
-  background: color-mix(in srgb, var(--pb-status-warn) 14%, var(--pb-surface-raised));
+  background: color-mix(
+    in srgb,
+    var(--pb-status-warn) 14%,
+    var(--pb-surface-raised)
+  );
   border-left-color: var(--pb-status-warn);
 }
 
 .pb-alert--error {
-  background: color-mix(in srgb, var(--pb-status-error) 14%, var(--pb-surface-raised));
+  background: color-mix(
+    in srgb,
+    var(--pb-status-error) 14%,
+    var(--pb-surface-raised)
+  );
   border-left-color: var(--pb-status-error);
 }
 
@@ -1769,24 +1942,44 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-weight: var(--pb-weight-bold);
 }
 
-
 /* 17  ROUTING ROLES & SIGNAL IDENTITY ===================================== */
 
 /* Matrix crosspoint buttons. These inherit .pb-btn and only restate colour,
    so a wall of 2000 of them still shares the one hover and focus model. */
-.pb-xpt--source { background-color: var(--pb-source); }
-.pb-xpt--source:hover { background-color: var(--pb-source-hover); }
-.pb-xpt--dest { background-color: var(--pb-dest); }
-.pb-xpt--dest:hover { background-color: var(--pb-dest-hover); }
-.pb-xpt--level { background-color: var(--pb-level); }
-.pb-xpt--level:hover { background-color: var(--pb-level-hover); }
-.pb-xpt--tieline { background-color: var(--pb-tieline); }
-.pb-xpt--tieline:hover { background-color: var(--pb-tieline-hover); }
+.pb-xpt--source {
+  background-color: var(--pb-source);
+}
+.pb-xpt--source:hover {
+  background-color: var(--pb-source-hover);
+}
+.pb-xpt--dest {
+  background-color: var(--pb-dest);
+}
+.pb-xpt--dest:hover {
+  background-color: var(--pb-dest-hover);
+}
+.pb-xpt--level {
+  background-color: var(--pb-level);
+}
+.pb-xpt--level:hover {
+  background-color: var(--pb-level-hover);
+}
+.pb-xpt--tieline {
+  background-color: var(--pb-tieline);
+}
+.pb-xpt--tieline:hover {
+  background-color: var(--pb-tieline-hover);
+}
 
 /* Locked / protected crosspoints read as the same colour at lower opacity,
    so the role survives and the state is obvious. */
-.pb-xpt--locked { opacity: 0.5; cursor: not-allowed; }
-.pb-xpt--protected { opacity: 0.8; }
+.pb-xpt--locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.pb-xpt--protected {
+  opacity: 0.8;
+}
 .pb-xpt--protected::after {
   content: "";
   border: 1px dashed var(--pb-text);
@@ -1794,7 +1987,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   position: absolute;
 }
 
-.pb-xpt { position: relative; }
+.pb-xpt {
+  position: relative;
+}
 
 /* A level swatch / meter cap. */
 .pb-level {
@@ -1804,24 +1999,57 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 0.75rem;
 }
 
-.pb-level--video { background: var(--pb-signal-video); }
-.pb-level--01 { background: var(--pb-signal-01); }
-.pb-level--02 { background: var(--pb-signal-02); }
-.pb-level--03 { background: var(--pb-signal-03); }
-.pb-level--04 { background: var(--pb-signal-04); }
-.pb-level--05 { background: var(--pb-signal-05); }
-.pb-level--06 { background: var(--pb-signal-06); }
-.pb-level--07 { background: var(--pb-signal-07); }
-.pb-level--08 { background: var(--pb-signal-08); }
-.pb-level--09 { background: var(--pb-signal-09); }
-.pb-level--10 { background: var(--pb-signal-10); }
-.pb-level--11 { background: var(--pb-signal-11); }
-.pb-level--12 { background: var(--pb-signal-12); }
-.pb-level--13 { background: var(--pb-signal-13); }
-.pb-level--14 { background: var(--pb-signal-14); }
-.pb-level--15 { background: var(--pb-signal-15); }
-.pb-level--16 { background: var(--pb-signal-16); }
-
+.pb-level--video {
+  background: var(--pb-signal-video);
+}
+.pb-level--01 {
+  background: var(--pb-signal-01);
+}
+.pb-level--02 {
+  background: var(--pb-signal-02);
+}
+.pb-level--03 {
+  background: var(--pb-signal-03);
+}
+.pb-level--04 {
+  background: var(--pb-signal-04);
+}
+.pb-level--05 {
+  background: var(--pb-signal-05);
+}
+.pb-level--06 {
+  background: var(--pb-signal-06);
+}
+.pb-level--07 {
+  background: var(--pb-signal-07);
+}
+.pb-level--08 {
+  background: var(--pb-signal-08);
+}
+.pb-level--09 {
+  background: var(--pb-signal-09);
+}
+.pb-level--10 {
+  background: var(--pb-signal-10);
+}
+.pb-level--11 {
+  background: var(--pb-signal-11);
+}
+.pb-level--12 {
+  background: var(--pb-signal-12);
+}
+.pb-level--13 {
+  background: var(--pb-signal-13);
+}
+.pb-level--14 {
+  background: var(--pb-signal-14);
+}
+.pb-level--15 {
+  background: var(--pb-signal-15);
+}
+.pb-level--16 {
+  background: var(--pb-signal-16);
+}
 
 /* 18  SUMMARY BAR ========================================================= */
 
@@ -1859,8 +2087,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.pb-summary [data-interactive] { pointer-events: auto; }
-
+.pb-summary [data-interactive] {
+  pointer-events: auto;
+}
 
 /* 19  WINDOW STATE BORDERS ================================================ */
 
@@ -1891,41 +2120,106 @@ textarea::-webkit-scrollbar-thumb:hover {
 }
 
 @keyframes pb-offline {
-  50% { border-color: color-mix(in srgb, var(--pb-status-error) 35%, transparent); }
+  50% {
+    border-color: color-mix(in srgb, var(--pb-status-error) 35%, transparent);
+  }
 }
 
 /* Pages read this to keep fixed children clear of the frame. */
-.pb-state-commit, .pb-state-protect, .pb-state-offline { --pb-state-inset: var(--pb-state-border-w); }
-
+.pb-state-commit,
+.pb-state-protect,
+.pb-state-offline {
+  --pb-state-inset: var(--pb-state-border-w);
+}
 
 /* 20  UTILITIES =========================================================== */
 
-.pb-row    { align-items: center; display: flex; gap: var(--pb-space-3); }
-.pb-row--tight { gap: var(--pb-space-1); }
-.pb-row--wrap  { flex-wrap: wrap; }
-.pb-col    { display: flex; flex-direction: column; gap: var(--pb-space-3); }
-.pb-grow   { flex: 1 1 auto; min-width: 0; }
-.pb-push   { margin-left: auto; }
+.pb-row {
+  align-items: center;
+  display: flex;
+  gap: var(--pb-space-3);
+}
+.pb-row--tight {
+  gap: var(--pb-space-1);
+}
+.pb-row--wrap {
+  flex-wrap: wrap;
+}
+.pb-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-space-3);
+}
+.pb-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pb-push {
+  margin-left: auto;
+}
 
 /* Widths. These sit here, after every control, so they beat the
    width: 100% that selects' and number fields' wrappers, input groups and
    ranges set for themselves. Put the class on the wrapper. */
-.pb-w-xs   { width: 3.125rem; }
-.pb-w-sm   { width: 5rem; }
-.pb-w-md   { width: 8.75rem; }
-.pb-w-lg   { width: 12.5rem; }
-.pb-w-xl   { width: 20rem; }
-.pb-w-auto { width: auto; }
+.pb-w-xs {
+  width: 3.125rem;
+}
+.pb-w-sm {
+  width: 5rem;
+}
+.pb-w-md {
+  width: 8.75rem;
+}
+.pb-w-lg {
+  width: 12.5rem;
+}
+.pb-w-xl {
+  width: 20rem;
+}
+.pb-w-auto {
+  width: auto;
+}
 
-.pb-text-strong   { color: var(--pb-text-strong); font-weight: var(--pb-weight-bold); }
-.pb-text-muted    { color: var(--pb-text-muted); }
-.pb-text-disabled { color: var(--pb-text-disabled); }
-.pb-text-num      { font-family: var(--pb-font-num); font-variant-numeric: tabular-nums; }
-.pb-num           { font-family: var(--pb-font-num); font-variant-numeric: tabular-nums; }
-.pb-text-mono     { font-family: var(--pb-font-mono); }
-.pb-truncate      { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pb-clamp-2       { -webkit-box-orient: vertical; -webkit-line-clamp: 2; display: -webkit-box; line-clamp: 2; overflow: hidden; }
-.pb-clamp-3       { -webkit-box-orient: vertical; -webkit-line-clamp: 3; display: -webkit-box; line-clamp: 3; overflow: hidden; }
+.pb-text-strong {
+  color: var(--pb-text-strong);
+  font-weight: var(--pb-weight-bold);
+}
+.pb-text-muted {
+  color: var(--pb-text-muted);
+}
+.pb-text-disabled {
+  color: var(--pb-text-disabled);
+}
+.pb-text-num {
+  font-family: var(--pb-font-num);
+  font-variant-numeric: tabular-nums;
+}
+.pb-num {
+  font-family: var(--pb-font-num);
+  font-variant-numeric: tabular-nums;
+}
+.pb-text-mono {
+  font-family: var(--pb-font-mono);
+}
+.pb-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pb-clamp-2 {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.pb-clamp-3 {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  display: -webkit-box;
+  line-clamp: 3;
+  overflow: hidden;
+}
 
 /* Visually hidden but available to screen readers — the correct way to give
    an icon-only button a name. */
@@ -1941,16 +2235,19 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 1px;
 }
 
-
 /* 21  TOOLTIPS =========================================================== */
 
 /* Put data-pb-tip on a button or wrapper (not on a replaced element such as
    <input>). It shows on hover and on keyboard focus. The text is decoration:
    a focusable trigger still needs its own accessible name, or
    aria-describedby pointing at the same words. */
-[data-pb-tip] { position: relative; }
+[data-pb-tip] {
+  position: relative;
+}
 
-.pb-btn[data-pb-tip] { overflow: visible; }  /* pb-btn clips; the tip sits outside */
+.pb-btn[data-pb-tip] {
+  overflow: visible;
+} /* pb-btn clips; the tip sits outside */
 
 [data-pb-tip]::after {
   background: var(--pb-surface-overlay);
@@ -1995,8 +2292,15 @@ textarea::-webkit-scrollbar-thumb:hover {
   top: auto;
 }
 
-.pb-tip--start[data-pb-tip]::after { left: 0; transform: none; }
-.pb-tip--end[data-pb-tip]::after { left: auto; right: 0; transform: none; }
+.pb-tip--start[data-pb-tip]::after {
+  left: 0;
+  transform: none;
+}
+.pb-tip--end[data-pb-tip]::after {
+  left: auto;
+  right: 0;
+  transform: none;
+}
 
 /* A tip placed by script, for text that was cut off with an ellipsis. */
 .pb-tip {
@@ -2012,8 +2316,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   z-index: var(--pb-z-tooltip);
 }
 
-.pb-tip[hidden] { display: none; }
-
+.pb-tip[hidden] {
+  display: none;
+}
 
 /* 22  FIELDS, SECTIONS & HINTS =========================================== */
 
@@ -2023,7 +2328,10 @@ textarea::-webkit-scrollbar-thumb:hover {
 .pb-fields {
   display: grid;
   gap: var(--pb-space-5);
-  grid-template-columns: repeat(auto-fit, minmax(var(--pb-field-min-w, 11.25rem), 1fr));
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(var(--pb-field-min-w, 11.25rem), 1fr)
+  );
 }
 
 .pb-field {
@@ -2043,7 +2351,9 @@ textarea::-webkit-scrollbar-thumb:hover {
 .pb-field .pb-select,
 .pb-field .pb-select-wrap,
 .pb-field .pb-number-wrap,
-.pb-field .pb-textarea { width: 100%; }
+.pb-field .pb-textarea {
+  width: 100%;
+}
 
 /* A small muted uppercase caption. */
 .pb-label {
@@ -2082,7 +2392,6 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: 100%;
 }
 
-
 /* 23  SAVE BAR =========================================================== */
 
 /* Sticks to the bottom of a long settings page. Put the primary action in
@@ -2094,7 +2403,8 @@ textarea::-webkit-scrollbar-thumb:hover {
   display: flex;
   flex-direction: column;
   gap: var(--pb-space-3);
-  padding: var(--pb-space-5) 0 calc(var(--pb-space-5) + env(safe-area-inset-bottom, 0px));
+  padding: var(--pb-space-5) 0
+    calc(var(--pb-space-5) + env(safe-area-inset-bottom, 0px));
   position: sticky;
   z-index: var(--pb-z-sticky);
 }
@@ -2106,17 +2416,25 @@ textarea::-webkit-scrollbar-thumb:hover {
   justify-content: space-between;
 }
 
-
 /* 24  ROLE BARS ========================================================== */
 
 /* A coloured bar down the left edge that says what a row or box is for:
    a source, a destination, a level, a tie-line, or a failure. */
-.pb-rolebar--source  { border-left: var(--pb-rolebar-w) solid var(--pb-source); }
-.pb-rolebar--dest    { border-left: var(--pb-rolebar-w) solid var(--pb-dest); }
-.pb-rolebar--level   { border-left: var(--pb-rolebar-w) solid var(--pb-level); }
-.pb-rolebar--tieline { border-left: var(--pb-rolebar-w) solid var(--pb-tieline); }
-.pb-rolebar--error   { border-left: var(--pb-rolebar-w) solid var(--pb-status-error); }
-
+.pb-rolebar--source {
+  border-left: var(--pb-rolebar-w) solid var(--pb-source);
+}
+.pb-rolebar--dest {
+  border-left: var(--pb-rolebar-w) solid var(--pb-dest);
+}
+.pb-rolebar--level {
+  border-left: var(--pb-rolebar-w) solid var(--pb-level);
+}
+.pb-rolebar--tieline {
+  border-left: var(--pb-rolebar-w) solid var(--pb-tieline);
+}
+.pb-rolebar--error {
+  border-left: var(--pb-rolebar-w) solid var(--pb-status-error);
+}
 
 /* 25  CONNECTION, BANNERS & OFFLINE STATE ================================ */
 
@@ -2133,8 +2451,12 @@ textarea::-webkit-scrollbar-thumb:hover {
   padding: var(--pb-space-2) var(--pb-space-3);
 }
 
-.pb-conn--ok    { border-left: var(--pb-accent-bar-w) solid var(--pb-status-ok); }
-.pb-conn--warn  { border-left: var(--pb-accent-bar-w) solid var(--pb-status-warn); }
+.pb-conn--ok {
+  border-left: var(--pb-accent-bar-w) solid var(--pb-status-ok);
+}
+.pb-conn--warn {
+  border-left: var(--pb-accent-bar-w) solid var(--pb-status-warn);
+}
 .pb-conn--error {
   border-color: var(--pb-status-error);
   color: var(--pb-status-error);
@@ -2156,27 +2478,63 @@ textarea::-webkit-scrollbar-thumb:hover {
   z-index: var(--pb-z-sticky);
 }
 
-.pb-banner--ok    { background: color-mix(in srgb, var(--pb-status-ok) 14%, var(--pb-surface-raised)); border-bottom-color: var(--pb-status-ok); }
-.pb-banner--warn  { background: color-mix(in srgb, var(--pb-status-warn) 14%, var(--pb-surface-raised)); border-bottom-color: var(--pb-status-warn); }
-.pb-banner--error { background: color-mix(in srgb, var(--pb-status-error) 14%, var(--pb-surface-raised)); border-bottom-color: var(--pb-status-error); }
-.pb-banner--info  { background: color-mix(in srgb, var(--pb-status-info) 14%, var(--pb-surface-raised)); border-bottom-color: var(--pb-status-info); }
-
+.pb-banner--ok {
+  background: color-mix(
+    in srgb,
+    var(--pb-status-ok) 14%,
+    var(--pb-surface-raised)
+  );
+  border-bottom-color: var(--pb-status-ok);
+}
+.pb-banner--warn {
+  background: color-mix(
+    in srgb,
+    var(--pb-status-warn) 14%,
+    var(--pb-surface-raised)
+  );
+  border-bottom-color: var(--pb-status-warn);
+}
+.pb-banner--error {
+  background: color-mix(
+    in srgb,
+    var(--pb-status-error) 14%,
+    var(--pb-surface-raised)
+  );
+  border-bottom-color: var(--pb-status-error);
+}
+.pb-banner--info {
+  background: color-mix(
+    in srgb,
+    var(--pb-status-info) 14%,
+    var(--pb-surface-raised)
+  );
+  border-bottom-color: var(--pb-status-info);
+}
 
 /* 26  TOUCH & PHONE LAYOUT =============================================== */
 
 /* <html data-pb-layout="phone">: drop the page floor and let the dense
    layouts reflow. The routing matrix still scrolls inside its own pane. */
-[data-pb-layout="phone"] body { min-width: 0; }
-[data-pb-layout="phone"] .pb-split { flex-direction: column; }
-[data-pb-layout="phone"] .pb-form { grid-template-columns: 1fr; }
+[data-pb-layout="phone"] body {
+  min-width: 0;
+}
+[data-pb-layout="phone"] .pb-split {
+  flex-direction: column;
+}
+[data-pb-layout="phone"] .pb-form {
+  grid-template-columns: 1fr;
+}
 [data-pb-layout="phone"] .pb-form__label {
   justify-self: start;
   min-height: 0;
   text-align: left;
 }
-[data-pb-layout="phone"] .pb-modal { max-width: calc(100vw - var(--pb-space-5) * 2); }
-[data-pb-layout="phone"] .pb-drawer--open { max-width: 100vw; }
-
+[data-pb-layout="phone"] .pb-modal {
+  max-width: calc(100vw - var(--pb-space-5) * 2);
+}
+[data-pb-layout="phone"] .pb-drawer--open {
+  max-width: 100vw;
+}
 
 /* 27  TOASTS & ENTRY ANIMATION =========================================== */
 
@@ -2189,7 +2547,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   }
 }
 
-.pb-enter { animation: pb-enter var(--pb-motion-enter) var(--pb-ease); }
+.pb-enter {
+  animation: pb-enter var(--pb-motion-enter) var(--pb-ease);
+}
 
 /* Fixed to the bottom right. Give the stack aria-live="polite"; an error
    toast sets role="alert" itself. Dismiss with a pb-btn--ghost pb-btn--icon
@@ -2223,27 +2583,42 @@ textarea::-webkit-scrollbar-thumb:hover {
   pointer-events: auto;
 }
 
-.pb-toast--ok    { --pb-toast-role: var(--pb-status-ok); }
-.pb-toast--warn  { --pb-toast-role: var(--pb-status-warn); }
-.pb-toast--error { --pb-toast-role: var(--pb-status-error); }
-.pb-toast--info  { --pb-toast-role: var(--pb-status-info); }
+.pb-toast--ok {
+  --pb-toast-role: var(--pb-status-ok);
+}
+.pb-toast--warn {
+  --pb-toast-role: var(--pb-status-warn);
+}
+.pb-toast--error {
+  --pb-toast-role: var(--pb-status-error);
+}
+.pb-toast--info {
+  --pb-toast-role: var(--pb-status-info);
+}
 
-.pb-toast__icon { color: var(--pb-toast-role); flex: 0 0 auto; }
+.pb-toast__icon {
+  color: var(--pb-toast-role);
+  flex: 0 0 auto;
+}
 
-.pb-toast__body { flex: 1 1 auto; min-width: 0; }
+.pb-toast__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
 .pb-toast__title {
   color: var(--pb-text-strong);
   font-weight: var(--pb-weight-bold);
 }
 
-.pb-toast__msg { color: var(--pb-text-muted); }
+.pb-toast__msg {
+  color: var(--pb-text-muted);
+}
 
 .pb-toast__close {
   flex: 0 0 auto;
   margin: calc(var(--pb-space-2) * -1) calc(var(--pb-space-2) * -1) 0 0;
 }
-
 
 /* 28  KEY/VALUE LISTS, EMPTY STATES & SKELETONS ========================== */
 
@@ -2283,7 +2658,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   grid-template-columns: max-content 1fr;
 }
 
-.pb-kv--inline .pb-kv__item { display: contents; }
+.pb-kv--inline .pb-kv__item {
+  display: contents;
+}
 
 /* Nothing here yet. The counterpart to .pb-loading. */
 .pb-empty {
@@ -2301,7 +2678,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   font-weight: var(--pb-weight-bold);
 }
 
-.pb-empty__msg { max-width: 40ch; }
+.pb-empty__msg {
+  max-width: 40ch;
+}
 
 .pb-empty__actions {
   display: flex;
@@ -2314,23 +2693,37 @@ textarea::-webkit-scrollbar-thumb:hover {
    under reduced motion. */
 .pb-skeleton {
   animation: pb-skeleton 1.5s ease-in-out infinite;
-  background: linear-gradient(90deg,
+  background: linear-gradient(
+    90deg,
     var(--pb-surface-control) 25%,
     var(--pb-surface-hover) 50%,
-    var(--pb-surface-control) 75%);
+    var(--pb-surface-control) 75%
+  );
   background-size: 200% 100%;
   display: block;
 }
 
 @keyframes pb-skeleton {
-  from { background-position: 200% 0; }
-  to   { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
-.pb-skeleton--text    { height: 1em; width: 100%; }
-.pb-skeleton--heading { height: 1.5em; width: 40%; }
-.pb-skeleton--row     { height: var(--pb-grid-row-h); width: 100%; }
-
+.pb-skeleton--text {
+  height: 1em;
+  width: 100%;
+}
+.pb-skeleton--heading {
+  height: 1.5em;
+  width: 40%;
+}
+.pb-skeleton--row {
+  height: var(--pb-grid-row-h);
+  width: 100%;
+}
 
 /* 29  FIELD STATES & DISABLED LABELS ===================================== */
 
@@ -2340,16 +2733,26 @@ textarea::-webkit-scrollbar-thumb:hover {
 .pb-field--error .pb-input,
 .pb-field--error .pb-select,
 .pb-field--error .pb-textarea,
-.pb-field--error .pb-chip-input { border-color: var(--pb-status-error); }
-.pb-field--error .pb-hint { color: var(--pb-status-error); }
+.pb-field--error .pb-chip-input {
+  border-color: var(--pb-status-error);
+}
+.pb-field--error .pb-hint {
+  color: var(--pb-status-error);
+}
 
 .pb-field--ok .pb-input,
 .pb-field--ok .pb-select,
 .pb-field--ok .pb-textarea,
-.pb-field--ok .pb-chip-input { border-color: var(--pb-status-ok); }
-.pb-field--ok .pb-hint { color: var(--pb-status-ok); }
+.pb-field--ok .pb-chip-input {
+  border-color: var(--pb-status-ok);
+}
+.pb-field--ok .pb-hint {
+  color: var(--pb-status-ok);
+}
 
-.pb-input--valid { border-color: var(--pb-status-ok); }
+.pb-input--valid {
+  border-color: var(--pb-status-ok);
+}
 
 /* A label dims with the control it names. pb-form lays label and field out
    as sibling cells, so the label looks ahead to its field. */
@@ -2360,7 +2763,6 @@ textarea::-webkit-scrollbar-thumb:hover {
 .pb-check:has(.pb-switch__input:disabled) .pb-check__label {
   color: var(--pb-text-disabled);
 }
-
 
 /* 30  BREADCRUMBS & PAGINATION =========================================== */
 
@@ -2389,7 +2791,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   text-decoration: none;
 }
 
-.pb-breadcrumbs a:hover { text-decoration: underline; }
+.pb-breadcrumbs a:hover {
+  text-decoration: underline;
+}
 
 .pb-breadcrumbs [aria-current="page"] {
   color: var(--pb-text-strong);
@@ -2414,13 +2818,14 @@ textarea::-webkit-scrollbar-thumb:hover {
   color: var(--pb-text-on-accent);
 }
 
-.pb-pagination [aria-current="page"]:hover { background-color: var(--pb-accent-hover); }
+.pb-pagination [aria-current="page"]:hover {
+  background-color: var(--pb-accent-hover);
+}
 
 .pb-pagination__gap {
   color: var(--pb-text-muted);
   padding: 0 var(--pb-space-2);
 }
-
 
 /* ICONS ===================================================================
    Icons are inline SVG referencing a sprite, sized by CSS and coloured by
@@ -2441,18 +2846,36 @@ textarea::-webkit-scrollbar-thumb:hover {
   width: var(--pb-icon-size);
 }
 
-.pb-icon--sm { height: var(--pb-icon-size-sm); width: var(--pb-icon-size-sm); }
-.pb-icon--lg { height: 1.5rem; width: 1.5rem; }
-.pb-icon--filled { fill: currentColor; stroke: none; }
+.pb-icon--sm {
+  height: var(--pb-icon-size-sm);
+  width: var(--pb-icon-size-sm);
+}
+.pb-icon--lg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+.pb-icon--filled {
+  fill: currentColor;
+  stroke: none;
+}
 
 :disabled > .pb-icon,
-.disabled > .pb-icon { opacity: 0.55; }
+.disabled > .pb-icon {
+  opacity: 0.55;
+}
 
-.pb-icon--ok    { color: var(--pb-status-ok); }
-.pb-icon--warn  { color: var(--pb-status-warn); }
-.pb-icon--error { color: var(--pb-status-error); }
-.pb-icon--info  { color: var(--pb-status-info); }
-
+.pb-icon--ok {
+  color: var(--pb-status-ok);
+}
+.pb-icon--warn {
+  color: var(--pb-status-warn);
+}
+.pb-icon--error {
+  color: var(--pb-status-error);
+}
+.pb-icon--info {
+  color: var(--pb-status-info);
+}
 
 /* THEME CROSSFADE =========================================================
    Add .pb-theme-transition to <html> for --pb-motion-theme around a theme
@@ -2463,22 +2886,29 @@ textarea::-webkit-scrollbar-thumb:hover {
 .pb-theme-transition *,
 .pb-theme-transition *::before,
 .pb-theme-transition *::after {
-  transition: background-color var(--pb-motion-theme) var(--pb-ease),
-              border-color var(--pb-motion-theme) var(--pb-ease),
-              color var(--pb-motion-theme) var(--pb-ease),
-              fill var(--pb-motion-theme) var(--pb-ease),
-              stroke var(--pb-motion-theme) var(--pb-ease),
-              outline-color var(--pb-motion-theme) var(--pb-ease),
-              text-decoration-color var(--pb-motion-theme) var(--pb-ease),
-              box-shadow var(--pb-motion-theme) var(--pb-ease) !important;
+  transition:
+    background-color var(--pb-motion-theme) var(--pb-ease),
+    border-color var(--pb-motion-theme) var(--pb-ease),
+    color var(--pb-motion-theme) var(--pb-ease),
+    fill var(--pb-motion-theme) var(--pb-ease),
+    stroke var(--pb-motion-theme) var(--pb-ease),
+    outline-color var(--pb-motion-theme) var(--pb-ease),
+    text-decoration-color var(--pb-motion-theme) var(--pb-ease),
+    box-shadow var(--pb-motion-theme) var(--pb-ease) !important;
 }
 
 /* With document.startViewTransition(), the browser crossfades one snapshot of
    the page, so nothing steps or drifts out of sync (native controls and the
    checkbox glyph images included). Use it in preference to the class above. */
-::view-transition-group(root) { animation-duration: var(--pb-motion-theme); animation-timing-function: var(--pb-ease); }
+::view-transition-group(root) {
+  animation-duration: var(--pb-motion-theme);
+  animation-timing-function: var(--pb-ease);
+}
 ::view-transition-old(root),
-::view-transition-new(root) { animation-duration: var(--pb-motion-theme); animation-timing-function: var(--pb-ease); }
+::view-transition-new(root) {
+  animation-duration: var(--pb-motion-theme);
+  animation-timing-function: var(--pb-ease);
+}
 
 /* REDUCED MOTION ==========================================================
    Transition durations are zeroed in the tokens; looping decoration stops
@@ -2490,9 +2920,10 @@ textarea::-webkit-scrollbar-thumb:hover {
   .pb-dot--pulse,
   .pb-state-offline,
   .pb-skeleton,
-  .pb-progress__bar--animated { animation: none; }
+  .pb-progress__bar--animated {
+    animation: none;
+  }
 }
-
 
 /* 31  FORCED COLOURS ====================================================== */
 
@@ -2518,7 +2949,9 @@ textarea::-webkit-scrollbar-thumb:hover {
   .pb-check__input:checked,
   .pb-check__input[type="checkbox"]:checked,
   .pb-check__input[type="checkbox"]:indeterminate,
-  .pb-check__input[type="radio"]:checked { background-image: none; }
+  .pb-check__input[type="radio"]:checked {
+    background-image: none;
+  }
 
   /* The thumb is a background, which would be repainted to the page colour. */
   .pb-switch__input::after {
@@ -2526,5 +2959,7 @@ textarea::-webkit-scrollbar-thumb:hover {
     forced-color-adjust: none;
   }
 
-  .pb-switch__input:checked::after { background: var(--pb-forced-select); }
+  .pb-switch__input:checked::after {
+    background: var(--pb-forced-select);
+  }
 }

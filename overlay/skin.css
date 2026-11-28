@@ -1,0 +1,160 @@
+/* PROTOTYPE: patchbay skin for BentoPDF's Tailwind tool pages. apply.mjs appends it to
+   upstream's styles.css after patchbay's tokens and CSS, so the 125 upstream pages stay
+   unedited. Tailwind v4 reads every colour, radius, shadow and font from these variables;
+   unlayered rules here beat Tailwind's layered utilities. */
+
+/* Upstream pages are dark-only (text-white everywhere); light-dark() tokens follow this. */
+:root {
+  color-scheme: dark;
+
+  --font-sans: var(--pb-font);
+  --font-mono: var(--pb-font-mono);
+
+  --color-gray-50: var(--pb-text-strong);
+  --color-gray-100: var(--pb-text-strong);
+  --color-gray-200: var(--pb-text);
+  --color-gray-300: var(--pb-text);
+  --color-gray-400: var(--pb-text-muted);
+  --color-gray-500: var(--pb-text-muted);
+  --color-gray-600: var(--pb-surface-hover);
+  --color-gray-700: var(--pb-surface-control);
+  --color-gray-800: var(--pb-surface-raised);
+  --color-gray-900: var(--pb-surface-base);
+
+  --color-indigo-50: var(--pb-accent-wash);
+  --color-indigo-100: var(--pb-accent-wash);
+  --color-indigo-200: var(--pb-accent-hover);
+  --color-indigo-300: var(--pb-accent-hover);
+  --color-indigo-400: var(--pb-accent);
+  --color-indigo-500: var(--pb-accent);
+  --color-indigo-600: var(--pb-accent);
+  --color-indigo-700: var(--pb-accent-hover);
+  --color-indigo-800: var(--pb-accent-hover);
+  --color-indigo-900: var(--pb-accent-wash);
+
+  --color-red-200: var(--pb-status-error);
+  --color-red-300: var(--pb-status-error);
+  --color-red-400: var(--pb-status-error);
+  --color-red-500: var(--pb-status-error);
+  --color-red-600: var(--pb-status-error);
+  --color-red-700: var(--pb-status-error);
+  --color-green-200: var(--pb-status-ok);
+  --color-green-400: var(--pb-status-ok);
+  --color-green-500: var(--pb-status-ok);
+  --color-green-600: var(--pb-status-ok);
+  --color-green-700: var(--pb-status-ok);
+  --color-yellow-300: var(--pb-status-warn);
+  --color-yellow-400: var(--pb-status-warn);
+  --color-blue-200: var(--pb-status-info);
+  --color-blue-300: var(--pb-status-info);
+  --color-blue-400: var(--pb-status-info);
+  --color-blue-500: var(--pb-status-info);
+  --color-blue-600: var(--pb-status-info);
+
+  /* Patchbay: no radius, hard shadows. rounded-full (spinners, dots) is not a variable. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+  --shadow-sm: var(--pb-shadow-control);
+  --shadow-md: var(--pb-shadow-overlay);
+  --shadow-lg: var(--pb-shadow-overlay);
+  --shadow-xl: var(--pb-shadow-overlay);
+  --shadow-2xl: var(--pb-shadow-overlay);
+}
+
+/* Same scale as the front page; Tailwind layouts are rem-based and scale with it. */
+html {
+  font-size: 125%;
+}
+@media (max-width: 40rem) {
+  html {
+    font-size: 100%;
+  }
+}
+
+/* Upstream pages reflow on their own; patchbay's device-UI page floor would fight that. */
+body {
+  min-width: 0;
+  background-color: var(--pb-surface-base);
+  color: var(--pb-text);
+  font-family: var(--pb-font);
+}
+
+/* One gray means both a fill and a border upstream; borders get patchbay edges. */
+.border-gray-500,
+.border-gray-600,
+.border-gray-700 {
+  border-color: var(--pb-edge-soft);
+}
+.border-gray-800,
+.border-gray-900 {
+  border-color: var(--pb-edge-hard);
+}
+.divide-gray-700 > :not(:last-child) {
+  border-color: var(--pb-edge-soft);
+}
+
+/* Accent fills carry dark text, as patchbay's selected state does. */
+.bg-indigo-500,
+.bg-indigo-600,
+.bg-indigo-600.text-white,
+.bg-indigo-500.text-white {
+  color: var(--pb-text-on-accent);
+}
+
+/* Form controls: patchbay wells with a visible edge. */
+input[type="text"].bg-gray-700,
+input[type="number"].bg-gray-700,
+input[type="password"].bg-gray-700,
+select.bg-gray-700,
+textarea.bg-gray-700 {
+  background-color: var(--pb-surface-sunken);
+  border-color: var(--pb-edge);
+}
+
+/* Upstream's hard-coded tool-page surfaces in styles.css. */
+.tool-card {
+  background-color: var(--pb-surface-raised);
+  border-color: var(--pb-edge-soft);
+  border-radius: 0;
+}
+
+/* Upstream's SEO blocks under each tool (How it works, Related tools, FAQ). Tool controls
+   never sit in a py-12 body-level section; the compress-to-size pages use pt-12. */
+body > section.py-12 {
+  display: none;
+}
+
+/* Upstream's main "do it" button (btn-gradient, hard-coded indigo). Patchbay: a positive
+   finish is pb-btn--ok, so it takes that look rather than the selection accent. */
+.btn-gradient {
+  background-image: none;
+  background-color: var(--pb-status-ok);
+  color: var(--pb-text-on-accent);
+  border-radius: 0;
+  box-shadow: var(--pb-shadow-control);
+}
+.btn-gradient:hover {
+  background-color: var(--pb-status-ok-hover);
+  box-shadow: var(--pb-shadow-control);
+}
+.btn-gradient:focus {
+  box-shadow: none;
+}
+.solid-spinner {
+  border-color: var(--pb-surface-control);
+  border-bottom-color: var(--pb-accent);
+}
+.saved-signature.selected,
+.sortable-ghost {
+  border-color: var(--pb-accent);
+  box-shadow: none;
+}
+.shortcut-input:focus {
+  border-color: var(--pb-accent);
+}

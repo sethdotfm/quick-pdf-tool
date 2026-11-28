@@ -1,13 +1,10 @@
 <!doctype html>
-<!--
-  PROTOTYPE (branch prototype/patchbay, never main): three patchbay variants of the
-  Quick PDF Tool front page on the same route, switched with ?variant=A|B|C.
--->
-<html lang="en">
+<!-- PROTOTYPE (branch prototype/patchbay): patchbay front page. -->
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="dark" />
     <meta name="robots" content="noindex" />
     <title>Quick PDF Tool</title>
     <link
@@ -19,10 +16,15 @@
     <link rel="stylesheet" href="{{baseUrl}}patchbay/css/bootstrap.min.css" />
     <link rel="stylesheet" href="{{baseUrl}}patchbay/css/patchbay.tokens.css" />
     <link rel="stylesheet" href="{{baseUrl}}patchbay/css/patchbay.css" />
+    <link rel="stylesheet" href="quick-pdf-tool/chrome.css" />
     <link rel="stylesheet" href="quick-pdf-tool/prototype-patchbay.css" />
   </head>
   <body>
-    <div id="app" class="pb-page"></div>
+    <div class="pb-page">
+      {{> navbar }}
+      <main id="app" class="qb-main"></main>
+      {{> footer }}
+    </div>
     <script>
       window.QB_BASE = "{{baseUrl}}";
     </script>
