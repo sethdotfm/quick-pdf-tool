@@ -11,7 +11,7 @@ DISCLOSURE: This was written by an LLM.
 </p>
 
 <p align="center">
-  <a href="https://sethdotfm.github.io/quick-pdf-tool/"><img src="https://img.shields.io/badge/site-live-22c55e" alt="Site: live" /></a>
+  <a href="https://pdf.seth.fm/"><img src="https://img.shields.io/badge/site-live-22c55e" alt="Site: live" /></a>
   <a href="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/deploy.yml"><img src="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/deploy.yml/badge.svg" alt="Deploy status" /></a>
   <a href="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/upstream.yml"><img src="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/upstream.yml/badge.svg" alt="Upstream release status" /></a>
   <a href="BENTOPDF_VERSION"><img src="https://img.shields.io/github/v/release/alam00000/bentopdf?label=BentoPDF%20latest" alt="BentoPDF latest release" /></a>
@@ -72,7 +72,7 @@ Only tagged releases go live, never upstream's `main`. To build a specific tag, 
 ## Run locally
 
 ```bash
-BASE_URL=/ scripts/build.sh
+scripts/build.sh
 npx serve upstream/dist
 ```
 

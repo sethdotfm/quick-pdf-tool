@@ -12,9 +12,9 @@ git clone --quiet --depth 1 --branch "$tag" https://github.com/alam00000/bentopd
 cp -R "$repo/overlay" "$src/quick-pdf-tool"
 
 cd "$src"
-export BASE_URL=${BASE_URL:-/quick-pdf-tool/}
+export BASE_URL=${BASE_URL:-/}
 # Not bentopdf.com, so upstream's build marks every page noindex.
-export SITE_URL=${SITE_URL:-https://sethdotfm.github.io/quick-pdf-tool}
+export SITE_URL=${SITE_URL:-https://pdf.seth.fm}
 export HUSKY=0
 npm ci --no-audit --no-fund
 node quick-pdf-tool/apply.mjs
