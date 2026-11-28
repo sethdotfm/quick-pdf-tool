@@ -4,22 +4,22 @@ DISCLOSURE: This was written by an LLM.
   <img src="https://raw.githubusercontent.com/alam00000/bentopdf/main/public/images/favicon-no-bg.svg" width="64" alt="BentoPDF logo" />
 </p>
 
-<h1 align="center">Quick Bento</h1>
+<h1 align="center">Quick PDF Tool</h1>
 
 <p align="center">
   The key PDF tools from <a href="https://github.com/alam00000/bentopdf">BentoPDF</a>, with nothing else. Everything runs in your browser.
 </p>
 
 <p align="center">
-  <a href="https://sethdotfm.github.io/quick-bento/"><img src="https://img.shields.io/badge/site-live-22c55e" alt="Site: live" /></a>
-  <a href="https://github.com/sethdotfm/quick-bento/actions/workflows/deploy.yml"><img src="https://github.com/sethdotfm/quick-bento/actions/workflows/deploy.yml/badge.svg" alt="Deploy status" /></a>
-  <a href="https://github.com/sethdotfm/quick-bento/actions/workflows/upstream.yml"><img src="https://github.com/sethdotfm/quick-bento/actions/workflows/upstream.yml/badge.svg" alt="Upstream release status" /></a>
+  <a href="https://sethdotfm.github.io/quick-pdf-tool/"><img src="https://img.shields.io/badge/site-live-22c55e" alt="Site: live" /></a>
+  <a href="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/deploy.yml"><img src="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/deploy.yml/badge.svg" alt="Deploy status" /></a>
+  <a href="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/upstream.yml"><img src="https://github.com/sethdotfm/quick-pdf-tool/actions/workflows/upstream.yml/badge.svg" alt="Upstream release status" /></a>
   <a href="BENTOPDF_VERSION"><img src="https://img.shields.io/github/v/release/alam00000/bentopdf?label=BentoPDF%20latest" alt="BentoPDF latest release" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="License: AGPL-3.0" /></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="Quick Bento front page" width="820" />
+  <img src="docs/screenshots/home.png" alt="Quick PDF Tool front page" width="820" />
 </p>
 
 ## Goals
@@ -41,7 +41,7 @@ DISCLOSURE: This was written by an LLM.
 
 ```
 BENTOPDF_VERSION   pinned BentoPDF release tag, for example v2.8.12
-overlay/           everything Quick Bento changes
+overlay/           everything Quick PDF Tool changes
   index.html       front page with the key tools and search
   home.ts          search over every BentoPDF tool, Cmd+K
   partials/        minimal top bar and footer for every page
@@ -56,7 +56,7 @@ scripts/build.sh   clone BentoPDF at the pinned tag, apply, build
 The [Upstream release](.github/workflows/upstream.yml) workflow runs every day:
 
 1. It reads BentoPDF's latest release tag.
-2. If the tag is newer than `BENTOPDF_VERSION`, it builds Quick Bento on that tag.
+2. If the tag is newer than `BENTOPDF_VERSION`, it builds Quick PDF Tool on that tag.
 3. If the build passes, it commits the new tag and deploys.
 4. If the build fails, it opens an issue, and the site stays on the old version.
 
@@ -69,10 +69,10 @@ BASE_URL=/ scripts/build.sh
 npx serve upstream/dist
 ```
 
-For live editing, run `npx vite` in `upstream/` after a build, and edit `upstream/quick-bento/`. Copy your changes back to `overlay/` when you are done.
+For live editing, run `npx vite` in `upstream/` after a build, and edit `upstream/quick-pdf-tool/`. Copy your changes back to `overlay/` when you are done.
 
 ## Credits and license
 
 All PDF processing is [BentoPDF](https://github.com/alam00000/bentopdf) by alam00000. Use the upstream project for the full toolkit, Docker images and commercial licensing.
 
-Quick Bento is AGPL-3.0, the same as BentoPDF. The hosted site links to this repo so its source stays available.
+Quick PDF Tool is AGPL-3.0, the same as BentoPDF. The hosted site links to this repo so its source stays available.
