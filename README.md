@@ -26,8 +26,8 @@ DISCLOSURE: This was written by an LLM.
 
 - **Only the key tools.** Compress, sanitize, sign, merge, split, organize, rotate, edit, OCR and a few more. Cmd+K (Ctrl+K) searches every BentoPDF tool.
 - **Nothing leaves your device.** All processing is BentoPDF's own client-side code. No server, no uploads, no analytics.
-- **No bloat.** No marketing pages, blog, star counts or menus. Every page has the same small top bar.
-- **Same look as BentoPDF.** Upstream's styles, cards and logo, unchanged.
+- **No bloat.** No marketing pages, SEO sections, blog, star counts or menus. Every page has the same small top bar. The search box is focused when the page opens.
+- **Patchbay look.** Every page, tool pages included, uses the [patchbay](https://github.com/sethdotfm/patchbay) design system: dark, square, one accent. Dark only for now.
 - **Stay current for free.** This repo holds only the changes. Each build starts from a released BentoPDF tag, so upstream updates never conflict.
 - **Quick to host.** Static files on GitHub Pages. Pages are marked `noindex`.
 
@@ -42,11 +42,18 @@ DISCLOSURE: This was written by an LLM.
 ```
 BENTOPDF_VERSION   pinned BentoPDF release tag, for example v2.8.12
 overlay/           everything Quick PDF Tool changes
-  index.html       front page with the key tools and search
-  home.ts          search over every BentoPDF tool, Cmd+K
-  partials/        minimal top bar and footer for every page
-  apply.mjs        copies the overlay into a BentoPDF checkout
+  index.html       front page: key-tool tiles and search
+  home.ts, .css    search over every BentoPDF tool, Cmd+K, typing placeholder
+  partials/        top bar and footer for every page
+  chrome.css       layout for the top bar and footer
+  skin.css         patchbay skin for BentoPDF's Tailwind pages (theme variables)
+  recolor.mjs      hard-coded palette colours in upstream CSS to patchbay tokens
+  viewer-theme.ts  dark theme for the embedded PDF editor
+  pdfjs-dialogs.css  patchbay look inside the pdf.js viewers
+  public/patchbay/ vendored patchbay (css, fonts, icons)
+  apply.mjs        copies and patches all of this into a BentoPDF checkout
 scripts/build.sh   clone BentoPDF at the pinned tag, apply, build
+scripts/dev.sh     live dev server on the same overlay
 ```
 
 `scripts/build.sh` clones BentoPDF at the pinned tag into `upstream/`, copies `overlay/` in, runs `apply.mjs` and BentoPDF's own `npm run build`, then removes the marketing pages. `apply.mjs` fails the build if upstream moved a file it replaces, so a release can't ship half-patched.
@@ -69,7 +76,7 @@ BASE_URL=/ scripts/build.sh
 npx serve upstream/dist
 ```
 
-For live editing, run `npx vite` in `upstream/` after a build, and edit `upstream/quick-pdf-tool/`. Copy your changes back to `overlay/` when you are done.
+For live editing, run `scripts/dev.sh` (a Vite dev server on http://127.0.0.1:5199/). It copies `overlay/` into `upstream/` once at start, so restart it after editing `overlay/`.
 
 ## Credits and license
 

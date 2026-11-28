@@ -1,0 +1,29 @@
+/* Quick PDF Tool: patchbay look for pdf.js dialogs. Appended to both bundled
+   pdf.js viewers' viewer.css; literals because this CSS runs inside the viewer iframe. */
+:root {
+  --dialog-bg-color: #141414;
+  --dialog-border-color: #000000;
+}
+.dialog,
+#addSignatureDialog {
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 0 #2a2a2a !important;
+}
+.dialog :is(button, input, select, textarea),
+#addSignatureDialog :is(button, input, select, textarea, [role="tab"]) {
+  border-radius: 0 !important;
+}
+#addSignatureDialog {
+  --bg-hover: #2c2c2c;
+  --tab-bg-active-color: #1e1e1e;
+  --tab-bg-active-hover-color: #2c2c2c;
+  --tab-bg-hover: #2c2c2c;
+  --tab-top-line-active-color: #8b93ff;
+  --tab-top-line-inactive-color: #2c2c2c;
+  --tab-panel-border-radius: 0;
+}
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #8b93ff;
+}

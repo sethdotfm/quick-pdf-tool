@@ -1,0 +1,63 @@
+/* front page layout only. Colours, sizes and type come from patchbay tokens. */
+html {
+  font-size: 125%;
+}
+html[data-pb-layout="phone"] {
+  font-size: 100%;
+}
+
+.qb-main {
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--pb-space-9) var(--pb-space-7);
+}
+
+.qb-palette--inline {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto var(--pb-space-9);
+}
+.qb-palette--inline .pb-input {
+  width: 100%;
+  height: var(--pb-control-h-lg);
+  font-size: var(--pb-text-lg);
+}
+.qb-search-row {
+  position: relative;
+}
+.qb-search-row kbd {
+  position: absolute;
+  right: var(--pb-space-5);
+  top: 50%;
+  transform: translateY(-50%);
+}
+.qb-palette--inline .pb-menu {
+  position: static;
+  display: block;
+  width: 100%;
+  margin-top: var(--pb-space-4);
+  list-style: none;
+}
+.qb-palette--inline .pb-menu[hidden] {
+  display: none;
+}
+.qb-palette--inline .pb-menu__item {
+  min-width: 0;
+}
+
+.qb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--pb-space-5);
+}
+.qb-tiles[hidden] {
+  display: none;
+}
+.qb-tile {
+  height: auto;
+  flex-direction: column;
+  gap: var(--pb-space-3);
+  padding: var(--pb-space-6);
+  white-space: normal;
+}

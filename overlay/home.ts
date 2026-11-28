@@ -1,82 +1,142 @@
-// Front page: the key tools are static HTML; search covers every upstream tool.
-import "@phosphor-icons/web/regular";
+// Front page: key-tool tiles plus search over every tool (variants: branch prototype/patchbay).
 import { categories } from "../src/js/config/tools";
 
-const searchBar = document.getElementById("search-bar") as HTMLInputElement;
-const grid = document.getElementById("tool-grid") as HTMLElement;
-const empty = document.getElementById("search-empty") as HTMLElement;
-const shortcut = document.getElementById("shortcut") as HTMLElement;
-const keyTiles = Array.from(grid.children) as HTMLElement[];
+type Tool = { name: string; href: string; subtitle?: string; icon: string };
 
-// Upstream lists some tools in several categories.
-const allTools = [
+const base = (window as unknown as { QB_BASE: string }).QB_BASE;
+const sprite = `${base}patchbay/icons/lucide.svg`;
+
+// Key tools: [slug, Lucide sprite id, short label]. "PDF" is implied on a PDF site.
+const KEY: [string, string, string][] = [
+  ["compress-pdf", "shrink", "Compress"],
+  ["sanitize-pdf", "shield-check", "Sanitize"],
+  ["sign-pdf", "signature", "Sign"],
+  ["merge-pdf", "combine", "Merge"],
+  ["split-pdf", "scissors", "Split"],
+  ["organize-pdf", "layout-grid", "Organize"],
+  ["rotate-pdf", "rotate-cw", "Rotate"],
+  ["delete-pages", "trash-2", "Delete pages"],
+  ["edit-pdf", "square-pen", "Edit"],
+  ["remove-metadata", "file-x", "Remove metadata"],
+  ["flatten-pdf", "layers", "Flatten"],
+  ["unlock-pdf", "lock-open", "Unlock"],
+  ["ocr-pdf", "scan-text", "OCR"],
+  ["image-to-pdf", "images", "Images to PDF"],
+  ["pdf-to-jpg", "file-image", "PDF to JPG"],
+];
+const slug = (t: Tool) => t.href.split("/").pop()!.replace(".html", "");
+const keyIcon = new Map(KEY.map(([s, i]) => [s, i]));
+
+const all: Tool[] = [
   ...new Map(
-    categories.flatMap((c) => c.tools).map((t) => [t.href, t]),
+    categories.flatMap((c) => c.tools as Tool[]).map((t) => [t.href, t]),
   ).values(),
 ];
-
-const isPhone = /Android|iPhone|iPod/i.test(navigator.userAgent);
-shortcut.textContent = isPhone
-  ? ""
-  : navigator.userAgent.toUpperCase().includes("MAC")
-    ? "⌘ K"
-    : "Ctrl K";
-shortcut.hidden = isPhone;
-
-function tile(tool: (typeof allTools)[number]): HTMLElement {
-  const wrap = document.createElement("div");
-  wrap.className = "tool-tile";
-  wrap.dataset.result = "";
-  const a = document.createElement("a");
-  a.href = tool.href;
-  a.className =
-    "tool-card block bg-gray-800 rounded-xl p-4 cursor-pointer flex flex-col items-center justify-center text-center no-underline hover:shadow-lg transition duration-200";
-  const icon = document.createElement("i");
-  // Upstream mixes Phosphor and Lucide names; Lucide ones get a neutral icon.
-  icon.className = `ph ${tool.icon.startsWith("ph-") ? tool.icon : "ph-file-pdf"} text-4xl mb-3 text-indigo-400`;
-  const name = document.createElement("h3");
-  name.className = "font-semibold text-white";
-  name.textContent = tool.name;
-  a.append(icon, name);
-  if (tool.subtitle) {
-    const sub = document.createElement("p");
-    sub.className = "text-xs text-gray-400 mt-1 px-2";
-    sub.textContent = tool.subtitle;
-    a.append(sub);
-  }
-  wrap.append(a);
-  return wrap;
-}
-
-function render(): void {
-  const q = searchBar.value.toLowerCase().trim();
-  grid.querySelectorAll("[data-result]").forEach((el) => el.remove());
-  keyTiles.forEach((el) => (el.hidden = !!q));
-  if (!q) {
-    empty.classList.add("hidden");
-    return;
-  }
-  const hits = allTools.filter((t) =>
-    `${t.name} ${t.subtitle ?? ""}`.toLowerCase().includes(q),
+const match = (q: string) =>
+  all.filter((t) =>
+    `${t.name} ${t.subtitle ?? ""}`.toLowerCase().includes(q.toLowerCase()),
   );
-  hits.forEach((t) => grid.append(tile(t)));
-  empty.classList.toggle("hidden", hits.length > 0);
+
+const esc = (s = "") =>
+  s.replace(
+    /[&<>"]/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!,
+  );
+const icon = (id: string, mod = "") =>
+  `<svg class="pb-icon ${mod}" viewBox="0 0 24 24" aria-hidden="true"><use href="${sprite}#${id}"/></svg>`;
+const mac = navigator.userAgent.toUpperCase().includes("MAC");
+
+const app = document.getElementById("app")!;
+app.innerHTML = `
+  <div class="qb-palette qb-palette--inline">
+    <div class="qb-search-row"><input id="q" class="pb-input" type="text" aria-label="Search tools" autocomplete="off" /><kbd>${mac ? "⌘" : "Ctrl"} K</kbd></div>
+    <ul id="menu" class="pb-menu" role="menu" aria-label="Search results" hidden></ul>
+  </div>
+  <div id="tiles" class="qb-tiles">${KEY.map(([s, i, label]) => {
+    const t = all.find((x) => slug(x) === s);
+    return t
+      ? `<a class="pb-btn qb-tile" href="${t.href}">${icon(i, "pb-icon--lg")}<span class="pb-text-strong">${esc(label)}</span></a>`
+      : "";
+  }).join("")}</div>`;
+
+const q = app.querySelector<HTMLInputElement>("#q")!;
+const menu = app.querySelector<HTMLElement>("#menu")!;
+const tiles = app.querySelector<HTMLElement>("#tiles")!;
+
+// Types every tool name into the placeholder in turn; static under reduced motion.
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  q.placeholder = "Search tools";
+} else {
+  const names = all.map((t) => t.name).sort(() => Math.random() - 0.5);
+  let n = 0;
+  let len = 0;
+  let deleting = false;
+  const tick = () => {
+    const word = names[n % names.length];
+    len += deleting ? -1 : 1;
+    q.placeholder = word.slice(0, len);
+    let wait = deleting ? 25 : 60;
+    if (!deleting && len === word.length) {
+      deleting = true;
+      wait = 1200;
+    } else if (deleting && len === 0) {
+      deleting = false;
+      n++;
+      wait = 300;
+    }
+    setTimeout(tick, wait);
+  };
+  tick();
 }
 
-searchBar.addEventListener("input", render);
-searchBar.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    grid.querySelector<HTMLAnchorElement>("[data-result] a")?.click();
-  } else if (e.key === "Escape") {
-    searchBar.value = "";
-    render();
-    searchBar.blur();
-  }
+let list: Tool[] = [];
+let sel = 0;
+function render() {
+  const text = q.value.trim();
+  menu.hidden = !text;
+  tiles.hidden = !!text;
+  if (!text) return;
+  list = match(text);
+  sel = Math.min(sel, Math.max(list.length - 1, 0));
+  menu.innerHTML = list.length
+    ? list
+        .map(
+          (t, i) =>
+            `<li role="none"><button type="button" role="menuitem" class="pb-menu__item${i === sel ? " active" : ""}" data-href="${t.href}">${icon(keyIcon.get(slug(t)) ?? "file-text", "pb-icon--sm")} ${esc(t.name)}<span class="pb-menu__hint pb-truncate">${esc(t.subtitle)}</span></button></li>`,
+        )
+        .join("")
+    : `<li role="none" class="pb-menu__label">No matches</li>`;
+}
+
+menu.addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest<HTMLElement>("[data-href]");
+  if (b) location.href = b.dataset.href!;
 });
+q.oninput = () => {
+  sel = 0;
+  render();
+};
+q.onkeydown = (e) => {
+  if ((e.key === "ArrowDown" || e.key === "ArrowUp") && list.length) {
+    e.preventDefault();
+    sel = (sel + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+    render();
+  } else if (e.key === "Enter" && q.value.trim() && list[sel]) {
+    location.href = list[sel].href;
+  } else if (e.key === "Escape") {
+    q.value = "";
+    render();
+  }
+};
 document.addEventListener("keydown", (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
-    searchBar.focus();
-    searchBar.select();
+    q.focus();
+    q.select();
   }
 });
+
+if (matchMedia("(max-width: 40rem)").matches) {
+  document.documentElement.dataset.pbLayout = "phone";
+}
+q.focus();
