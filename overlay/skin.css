@@ -319,3 +319,54 @@ select.bg-white {
 select {
   border-radius: 0;
 }
+
+/* Second sweep. Tailwind's bare `rounded` is a fixed 0.25rem, not a variable. */
+.rounded {
+  border-radius: 0;
+}
+/* Accent tints read as selection; info boxes and panels are neutral. */
+:root {
+  --color-indigo-800: var(--pb-surface-raised);
+  --color-indigo-900: var(--pb-surface-raised);
+  --color-blue-500: var(--pb-accent);
+  --color-blue-600: var(--pb-accent);
+}
+[class*="border-indigo-"] {
+  border-color: var(--pb-edge-soft);
+}
+/* Gradient buttons from upstream's light designs, whatever grey they start from. */
+[class*="bg-gradient-to-"][class*="from-gray-"] {
+  background-image: none;
+  background-color: var(--pb-surface-control);
+}
+/* Inputs without a fill class inherit page text, not the browser's black. */
+input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]),
+select,
+textarea {
+  color: var(--pb-text);
+}
+/* Selected radio cards use has-[:checked]:bg-indigo-*, not a plain bg class. */
+label[class*="checked]:bg-indigo"]:has(input:checked)
+  :is(.text-gray-300, .text-gray-400, .text-gray-500, .text-white, p, span) {
+  color: var(--pb-text-on-accent);
+}
+label[class*="checked]:bg-indigo"]:has(input:checked) input[type="radio"] {
+  accent-color: var(--pb-text-on-accent);
+}
+/* Workflow sidebar: categories are labels, not colours (status hues only). */
+.toolbox-category > button {
+  color: var(--pb-text-muted);
+}
+/* Accent fill in the markdown editor keeps upstream's white text otherwise. */
+.md-editor-btn-primary {
+  color: var(--pb-text-on-accent);
+}
+/* A few dropzones use bg-gray-700; every dropzone is a sunken well. */
+.border-dashed.bg-gray-700,
+.border-dashed.bg-gray-800 {
+  background-color: var(--pb-surface-sunken);
+}
+/* Pills with text (filter chips) go square; empty ones are status dots and stay round. */
+.rounded-full:not(:empty, .animate-spin) {
+  border-radius: 0;
+}

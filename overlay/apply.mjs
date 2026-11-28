@@ -2,7 +2,7 @@
 // after copying overlay/ to ./quick-pdf-tool (scripts/build.sh does both).
 import fs from "fs";
 import path from "path";
-import { recolor } from "./recolor.mjs";
+import { recolor, recolorCanvas, squareCorners } from "./recolor.mjs";
 
 const root = process.cwd();
 const overlay = path.join(root, "quick-pdf-tool");
@@ -62,7 +62,7 @@ patch(
 for (const name of fs.readdirSync(path.join(root, "src/css"))) {
   if (!name.endsWith(".css")) continue;
   const file = path.join(root, "src/css", name);
-  fs.writeFileSync(file, recolor(fs.readFileSync(file, "utf8")));
+  fs.writeFileSync(file, squareCorners(recolor(fs.readFileSync(file, "utf8"))));
 }
 for (const name of fs.readdirSync(path.join(root, "src/pages"))) {
   if (!name.endsWith(".html")) continue;
@@ -74,6 +74,39 @@ for (const name of fs.readdirSync(path.join(root, "src/pages"))) {
       /(<style[^>]*>)([\s\S]*?)(<\/style>)/g,
       (m, a, css, b) => a + recolor(css) + b,
     ),
+  );
+}
+
+// PROTOTYPE: workflow editor nodes are built from inline styles in TS template strings
+// (DOM, so var() works there); categories share the accent instead of one hue each.
+{
+  const rel = "src/js/workflow/editor.ts";
+  const file = path.join(root, rel);
+  let js = fs.readFileSync(file, "utf8");
+  const map = js.match(/const categoryColors[^{]*\{[\s\S]*?\n\};/);
+  if (!map) throw new Error(`quick-pdf-tool: categoryColors missing in ${rel}`);
+  js = js.replace(
+    map[0],
+    map[0].replace(/'#[0-9a-fA-F]{6}'/g, "'var(--pb-accent)'"),
+  );
+  fs.writeFileSync(file, squareCorners(recolor(js)));
+}
+patch(
+  "src/js/logic/pdf-booklet-page.ts",
+  "isFront ? '#1f2937' : '#1a2e1a'",
+  "isFront ? '#1f2937' : '#1a2e1a'",
+);
+{
+  const file = path.join(root, "src/js/logic/pdf-booklet-page.ts");
+  fs.writeFileSync(file, recolorCanvas(fs.readFileSync(file, "utf8")));
+}
+for (const rel of [
+  "public/pdfjs-viewer/viewer.css",
+  "public/pdfjs-annotation-viewer/web/viewer.css",
+]) {
+  fs.appendFileSync(
+    path.join(root, rel),
+    fs.readFileSync(path.join(overlay, "pdfjs-dialogs.css"), "utf8"),
   );
 }
 

@@ -51,6 +51,7 @@ const HEX = {
   "4ade80": v("status-ok"),
   "86efac": v("status-ok"),
   f59e0b: v("status-warn"),
+  eab308: v("status-warn"),
   fbbf24: v("status-warn"),
   fcd34d: v("status-warn"),
   f2b84b: v("status-warn"),
@@ -86,9 +87,39 @@ const RGB = {
   "252,165,165": "status-error",
   "134,239,172": "status-ok",
   "251,191,36": "status-warn",
+  "245,158,11": "status-warn",
+  "34,197,94": "status-ok",
+  "15,23,42": "surface-base",
+  "30,41,59": "surface-raised",
+  "168,85,247": "accent",
+  "139,92,246": "accent",
+  "243,244,246": "text-strong",
+  "209,213,219": "text",
 };
 
+// Light neutrals are text colours on a dark page, but fills or rules when they sit in a
+// background or border declaration (upstream's light-themed panels and headers).
+const LIGHT = new Set(["text", "text-strong"]);
+const FILL_PROPS = /^(background|background-color|fill)$/;
+const EDGE_PROPS = /^(border|border-[a-z-]+|outline|outline-color|stroke)$/;
+
 export function recolor(css) {
+  return css.replace(/([a-z-]+)(\s*:\s*)([^;{}]+)/g, (m, prop, sep, value) => {
+    const out = recolorValue(value);
+    if (FILL_PROPS.test(prop))
+      return prop + sep + swapLight(out, "surface-control");
+    if (EDGE_PROPS.test(prop)) return prop + sep + swapLight(out, "edge-soft");
+    return prop + sep + out;
+  });
+}
+
+function swapLight(value, to) {
+  return value.replace(/var\(--pb-(text|text-strong)\)/g, (m, name) =>
+    LIGHT.has(name) ? v(to) : m,
+  );
+}
+
+function recolorValue(css) {
   return css
     .replace(/#([0-9a-fA-F]{6})\b/g, (m, h) => HEX[h.toLowerCase()] ?? m)
     .replace(
@@ -101,4 +132,25 @@ export function recolor(css) {
         return mix(name, alpha);
       },
     );
+}
+
+// Patchbay has no radius: drops fixed radii, keeps circles (50%, 9999px) for dots and swatches.
+export function squareCorners(css) {
+  return css.replace(
+    /border-radius:\s*(?![^;"]*(?:50%|9999px|999px|100%))[^;"}]+/g,
+    "border-radius: 0",
+  );
+}
+
+// Canvas fill/stroke literals (var() means nothing there): Tailwind greys to patchbay dark hex.
+const CANVAS = {
+  "#1f2937": "#0f0f0f",
+  "#1a2e1a": "#141414",
+  "#374151": "#1e1e1e",
+  "#4b5563": "#2c2c2c",
+  "#6b7280": "#6e6e6e",
+  "#9ca3af": "#a0a0a0",
+};
+export function recolorCanvas(js) {
+  return js.replace(/#[0-9a-fA-F]{6}\b/g, (m) => CANVAS[m.toLowerCase()] ?? m);
 }
