@@ -1,4 +1,4 @@
-# Bumps BENTOPDF_VERSION to each new BentoPDF release, but only if Quick Bento still builds.
+# Bumps BENTOPDF_VERSION to each new BentoPDF release, but only if Quick PDF Tool still builds.
 name: Upstream release
 
 on:
@@ -62,7 +62,7 @@ jobs:
       - name: Report failure
         if: failure()
         run: |
-          title="BentoPDF ${{ steps.check.outputs.tag }} breaks the Quick Bento build"
+          title="BentoPDF ${{ steps.check.outputs.tag }} breaks the Quick PDF Tool build"
           body="The [upstream run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) failed. The live site stays on $(cat BENTOPDF_VERSION). Fix overlay/ and run the workflow again."
           existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
           if [ -n "$existing" ]; then
