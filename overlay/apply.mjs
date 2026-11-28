@@ -19,6 +19,11 @@ for (const name of ["navbar.html", "footer.html", "footer-compact.html"]) {
   replace(`src/partials/${name}`, `partials/${name}`);
 }
 
+// PROTOTYPE: vendored patchbay is served from public/patchbay.
+fs.cpSync(path.join(overlay, "public"), path.join(root, "public"), {
+  recursive: true,
+});
+
 // Upstream's SEO audit guards bentopdf.com and fails on a noindex, BASE_URL-hosted build.
 const pkgFile = path.join(root, "package.json");
 const pkg = JSON.parse(fs.readFileSync(pkgFile, "utf8"));

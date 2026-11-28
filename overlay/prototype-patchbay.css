@@ -1,0 +1,89 @@
+/* PROTOTYPE: layout only. Colours, sizes and type come from patchbay tokens. */
+html {
+  font-size: 125%;
+}
+html[data-pb-layout="phone"] {
+  font-size: 100%;
+}
+
+.qb-logo {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.qb-main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: var(--pb-space-9) var(--pb-space-7);
+}
+
+/* A: panels */
+.qb-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--pb-space-5);
+}
+.qb-tile {
+  height: auto;
+  min-height: 7rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--pb-space-3);
+  padding: var(--pb-space-6);
+  text-align: left;
+  white-space: normal;
+}
+.qb-search {
+  width: 18rem;
+}
+
+/* B: table */
+.qb-table-wrap {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+.qb-table tr {
+  cursor: pointer;
+}
+.qb-table td:first-child {
+  white-space: nowrap;
+}
+
+/* C: palette */
+.qb-palette {
+  max-width: 36rem;
+  margin: 12vh auto 0;
+  padding: 0 var(--pb-space-7);
+}
+.qb-palette .pb-input {
+  width: 100%;
+  height: var(--pb-control-h-lg);
+  font-size: var(--pb-text-lg);
+}
+.qb-palette .pb-menu {
+  position: static;
+  display: block;
+  width: 100%;
+  margin-top: var(--pb-space-4);
+  list-style: none;
+}
+.qb-palette-foot {
+  margin-top: var(--pb-space-7);
+  justify-content: center;
+}
+
+.qb-foot {
+  padding: var(--pb-space-8) var(--pb-space-7);
+  text-align: center;
+}
+
+/* Prototype switcher: not part of any design. */
+.qb-switcher {
+  position: fixed;
+  left: 50%;
+  bottom: var(--pb-space-7);
+  transform: translateX(-50%);
+  z-index: var(--pb-z-toast);
+  box-shadow: var(--pb-shadow-overlay);
+}
