@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   PROTOTYPE (branch prototype/patchbay, never main): three patchbay variants of the
-  Quick Bento front page on the same route, switched with ?variant=A|B|C.
+  Quick PDF Tool front page on the same route, switched with ?variant=A|B|C.
 -->
 <html lang="en">
   <head>
@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex" />
-    <title>Quick Bento</title>
+    <title>Quick PDF Tool</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -19,13 +19,13 @@
     <link rel="stylesheet" href="{{baseUrl}}patchbay/css/bootstrap.min.css" />
     <link rel="stylesheet" href="{{baseUrl}}patchbay/css/patchbay.tokens.css" />
     <link rel="stylesheet" href="{{baseUrl}}patchbay/css/patchbay.css" />
-    <link rel="stylesheet" href="quick-bento/prototype-patchbay.css" />
+    <link rel="stylesheet" href="quick-pdf-tool/prototype-patchbay.css" />
   </head>
   <body>
     <div id="app" class="pb-page"></div>
     <script>
       window.QB_BASE = "{{baseUrl}}";
     </script>
-    <script type="module" src="quick-bento/prototype-patchbay.ts"></script>
+    <script type="module" src="quick-pdf-tool/prototype-patchbay.ts"></script>
   </body>
 </html>

@@ -50,10 +50,10 @@ const icon = (id: string, mod = "") =>
   `<svg class="pb-icon ${mod}" viewBox="0 0 24 24" aria-hidden="true"><use href="${sprite}#${id}"/></svg>`;
 const mac = navigator.userAgent.toUpperCase().includes("MAC");
 const kbd = `<kbd>${mac ? "⌘" : "Ctrl"} K</kbd>`;
-const brand = `<img class="qb-logo" src="${base}images/favicon-no-bg.svg" alt="" /><span class="pb-toolbar__title">Quick Bento</span>`;
+const brand = `<img class="qb-logo" src="${base}images/favicon-no-bg.svg" alt="" /><span class="pb-toolbar__title">Quick PDF Tool</span>`;
 const local = `<span class="pb-status"><span class="pb-dot pb-dot--ok" aria-hidden="true"></span>Files stay on this device</span>`;
-const gh = `<a class="pb-btn pb-btn--ghost pb-btn--icon pb-tip--end" href="https://github.com/sethdotfm/quick-bento" aria-label="Source on GitHub" data-pb-tip="Source on GitHub">${icon("github")}</a>`;
-const foot = `<footer class="qb-foot pb-text-muted">A fork of <a href="https://github.com/alam00000/bentopdf">BentoPDF</a>, AGPL-3.0. Source: <a href="https://github.com/sethdotfm/quick-bento">sethdotfm/quick-bento</a></footer>`;
+const gh = `<a class="pb-btn pb-btn--ghost pb-btn--icon pb-tip--end" href="https://github.com/sethdotfm/quick-pdf-tool" aria-label="Source on GitHub" data-pb-tip="Source on GitHub">${icon("github")}</a>`;
+const foot = `<footer class="qb-foot pb-text-muted">A fork of <a href="https://github.com/alam00000/bentopdf">BentoPDF</a>, AGPL-3.0. Source: <a href="https://github.com/sethdotfm/quick-pdf-tool">sethdotfm/quick-pdf-tool</a></footer>`;
 
 const app = document.getElementById("app")!;
 
@@ -264,7 +264,7 @@ let stopTyping = () => {};
 function variantD() {
   app.innerHTML = `
     <header class="pb-toolbar qb-top">
-      <a class="pb-row qb-brand" href="${base}"><img class="qb-logo-lg" src="${base}images/favicon-no-bg.svg" alt="" /><span class="qb-brand-name">Quick Bento</span></a>
+      <a class="pb-row qb-brand" href="${base}"><img class="qb-logo-lg" src="${base}images/favicon-no-bg.svg" alt="" /><span class="qb-brand-name">Quick PDF Tool</span></a>
       <span class="pb-text-muted">Files never leave your device</span>
       <span class="qb-top-end">${gh}</span>
     </header>
