@@ -1,0 +1,72 @@
+# Bumps BENTOPDF_VERSION to each new BentoPDF release, but only if Quick Bento still builds.
+name: Upstream release
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: BentoPDF tag to build (default latest release)
+        required: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: upstream
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: check
+        run: |
+          tag="${{ inputs.tag }}"
+          [ -n "$tag" ] || tag=$(gh api repos/alam00000/bentopdf/releases/latest --jq .tag_name)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          if [ "$tag" = "$(tr -d '[:space:]' < BENTOPDF_VERSION)" ]; then
+            echo "Already on $tag."
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.check.outputs.new
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Test build
+        if: steps.check.outputs.new
+        run: scripts/build.sh "${{ steps.check.outputs.tag }}"
+
+      - name: Pin and deploy
+        if: steps.check.outputs.new
+        run: |
+          echo "${{ steps.check.outputs.tag }}" > BENTOPDF_VERSION
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Build on BentoPDF ${{ steps.check.outputs.tag }}"
+          git push
+          # A push made with GITHUB_TOKEN doesn't trigger other workflows.
+          gh workflow run deploy.yml --ref main
+
+      - name: Report failure
+        if: failure()
+        run: |
+          title="BentoPDF ${{ steps.check.outputs.tag }} breaks the Quick Bento build"
+          body="The [upstream run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) failed. The live site stays on $(cat BENTOPDF_VERSION). Fix overlay/ and run the workflow again."
+          existing=$(gh issue list --state open --search "in:title \"$title\"" --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
