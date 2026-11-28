@@ -1,4 +1,4 @@
-// PROTOTYPE: three patchbay front pages, ?variant=A|B|C, arrows cycle. Throwaway.
+// PROTOTYPE: patchbay front pages, ?variant=D|A|B|C (D = A + C), arrows cycle. Throwaway.
 import { categories } from "../src/js/config/tools";
 
 type Tool = { name: string; href: string; subtitle?: string; icon: string };
@@ -52,7 +52,7 @@ const mac = navigator.userAgent.toUpperCase().includes("MAC");
 const kbd = `<kbd>${mac ? "⌘" : "Ctrl"} K</kbd>`;
 const brand = `<img class="qb-logo" src="${base}images/favicon-no-bg.svg" alt="" /><span class="pb-toolbar__title">Quick Bento</span>`;
 const local = `<span class="pb-status"><span class="pb-dot pb-dot--ok" aria-hidden="true"></span>Files stay on this device</span>`;
-const gh = `<a class="pb-btn pb-btn--ghost pb-btn--icon" href="https://github.com/sethdotfm/quick-bento" aria-label="Source on GitHub" data-pb-tip="Source on GitHub">${icon("github")}</a>`;
+const gh = `<a class="pb-btn pb-btn--ghost pb-btn--icon pb-tip--end" href="https://github.com/sethdotfm/quick-bento" aria-label="Source on GitHub" data-pb-tip="Source on GitHub">${icon("github")}</a>`;
 const foot = `<footer class="qb-foot pb-text-muted">A fork of <a href="https://github.com/alam00000/bentopdf">BentoPDF</a>, AGPL-3.0. Source: <a href="https://github.com/sethdotfm/quick-bento">sethdotfm/quick-bento</a></footer>`;
 
 const app = document.getElementById("app")!;
@@ -210,7 +210,126 @@ function variantC() {
   q.focus();
 }
 
+// Short tile labels: every tool here is a PDF tool, so "PDF" is noise.
+const SHORT: Record<string, string> = {
+  "compress-pdf": "Compress",
+  "sanitize-pdf": "Sanitize",
+  "sign-pdf": "Sign",
+  "merge-pdf": "Merge",
+  "split-pdf": "Split",
+  "organize-pdf": "Organize",
+  "rotate-pdf": "Rotate",
+  "delete-pages": "Delete pages",
+  "edit-pdf": "Edit",
+  "remove-metadata": "Remove metadata",
+  "flatten-pdf": "Flatten",
+  "unlock-pdf": "Unlock",
+  "ocr-pdf": "OCR",
+  "image-to-pdf": "Images to PDF",
+  "pdf-to-jpg": "PDF to JPG",
+};
+
+// Types tool names into the placeholder, one after another. Returns a stop function.
+function typePlaceholder(input: HTMLInputElement): () => void {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    input.placeholder = "Search tools";
+    return () => {};
+  }
+  const names = all.map((t) => t.name).sort(() => Math.random() - 0.5);
+  let n = 0;
+  let len = 0;
+  let deleting = false;
+  let timer = 0;
+  const tick = () => {
+    const word = names[n % names.length];
+    len += deleting ? -1 : 1;
+    input.placeholder = word.slice(0, len);
+    let wait = deleting ? 25 : 60;
+    if (!deleting && len === word.length) {
+      deleting = true;
+      wait = 1200;
+    } else if (deleting && len === 0) {
+      deleting = false;
+      n++;
+      wait = 300;
+    }
+    timer = window.setTimeout(tick, wait);
+  };
+  tick();
+  return () => clearTimeout(timer);
+}
+let stopTyping = () => {};
+
+// D: A's toolbar and tiles with C's search-first palette.
+function variantD() {
+  app.innerHTML = `
+    <header class="pb-toolbar qb-top">
+      <a class="pb-row qb-brand" href="${base}"><img class="qb-logo-lg" src="${base}images/favicon-no-bg.svg" alt="" /><span class="qb-brand-name">Quick Bento</span></a>
+      <span class="pb-text-muted">Files never leave your device</span>
+      <span class="qb-top-end">${gh}</span>
+    </header>
+    <main class="qb-main">
+      <div class="qb-palette qb-palette--inline">
+        <div class="qb-search-row"><input id="q" class="pb-input" type="text" aria-label="Search tools" autocomplete="off" />${kbd}</div>
+        <ul id="menu" class="pb-menu" role="menu" aria-label="Search results" hidden></ul>
+      </div>
+      <div id="tiles" class="qb-tiles">${keyTools
+        .map(
+          (t) =>
+            `<a class="pb-btn qb-tile qb-tile--short" href="${t.href}">${icon(iconFor(t), "pb-icon--lg")}<span class="pb-text-strong">${esc(SHORT[slug(t)] ?? t.name)}</span></a>`,
+        )
+        .join("")}</div>
+    </main>
+    <footer class="qb-foot pb-text-muted"><a href="https://github.com/alam00000/bentopdf">BentoPDF</a> · AGPL-3.0</footer>`;
+  const q = app.querySelector<HTMLInputElement>("#q")!;
+  const menu = app.querySelector<HTMLElement>("#menu")!;
+  const tiles = app.querySelector<HTMLElement>("#tiles")!;
+  stopTyping = typePlaceholder(q);
+  let list: Tool[] = [];
+  let sel = 0;
+  const render = () => {
+    const text = q.value.trim();
+    menu.hidden = !text;
+    tiles.hidden = !!text;
+    if (!text) return;
+    list = match(text);
+    sel = Math.min(sel, Math.max(list.length - 1, 0));
+    menu.innerHTML = list.length
+      ? list
+          .map(
+            (t, i) =>
+              `<li role="none"><button type="button" role="menuitem" class="pb-menu__item${i === sel ? " active" : ""}" data-href="${t.href}">${icon(iconFor(t), "pb-icon--sm")} ${esc(t.name)}<span class="pb-menu__hint pb-truncate">${esc(t.subtitle)}</span></button></li>`,
+          )
+          .join("")
+      : `<li role="none" class="pb-menu__label">No matches</li>`;
+  };
+  menu.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-href]");
+    if (b) location.href = b.dataset.href!;
+  });
+  q.oninput = () => {
+    sel = 0;
+    render();
+  };
+  q.onkeydown = (e) => {
+    if ((e.key === "ArrowDown" || e.key === "ArrowUp") && list.length) {
+      e.preventDefault();
+      sel =
+        (sel + (e.key === "ArrowDown" ? 1 : -1) + list.length) % list.length;
+      render();
+    } else if (e.key === "Enter" && q.value.trim() && list[sel]) {
+      location.href = list[sel].href;
+    } else if (e.key === "Escape") {
+      q.value = "";
+      render();
+    }
+  };
+  focusSearchOnCmdK(q);
+  render();
+}
+
 const VARIANTS = [
+  ["D", "Panels + palette", variantD],
   ["A", "Panels", variantA],
   ["B", "Table", variantB],
   ["C", "Palette", variantC],
@@ -225,6 +344,7 @@ function show(key: string) {
   const url = new URL(location.href);
   url.searchParams.set("variant", k);
   history.replaceState(null, "", url);
+  stopTyping();
   render();
   switcher(i, name);
 }
@@ -252,4 +372,4 @@ function switcher(i: number, name: string) {
 if (matchMedia("(max-width: 40rem)").matches) {
   document.documentElement.dataset.pbLayout = "phone";
 }
-show(new URLSearchParams(location.search).get("variant") ?? "A");
+show(new URLSearchParams(location.search).get("variant") ?? "D");
